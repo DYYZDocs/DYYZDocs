@@ -217,6 +217,9 @@ footer { padding: 32px 0; text-align: center; color: var(--text-muted); font-siz
 .page-hero h1 { font-size: 2.1rem; letter-spacing: .5px; }
 .page-hero .subtitle { margin-top: 10px; font-size: 1.08rem; color: var(--text-muted); }
 
+/* 走读页正文插图 */
+.plain-text .school-aerial { margin: 30px auto 34px; }
+
 /* 子页面正文间距 */
 main section { padding: 40px 0 64px; }
 
