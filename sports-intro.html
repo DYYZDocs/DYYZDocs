@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="都匀一中新生指南 · 运动场地介绍">
+<title>场地介绍 - DYYZDocs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="sideNav">
+  <div class="inner">
+    <div class="nav-head">
+      <a href="index.html" class="logo">DYYZ<span>Docs</span></a>
+      <button class="nav-close" onclick="closeNav()" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="nav-tag">都匀一中 · 新生指南</div>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="preread.html">看前须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="preread.html#intro">使用建议</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <div class="nav-group-head">
+          <a href="courses.html">课程建议</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="courses.html#sub-yuwen">语文</a></li>
+          <li><a href="courses.html#sub-shuxue">数学</a></li>
+          <li><a href="courses.html#sub-yingyu">英语</a></li>
+          <li><a href="courses.html#sub-wuli">物理</a></li>
+          <li><a href="courses.html#chemistry">化学</a></li>
+          <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+          <li><a href="courses.html#sub-lishi">历史</a></li>
+          <li><a href="courses.html#sub-dili">地理</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <div class="nav-group-head">
+          <a href="life.html">校园生活</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
+          <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
+          <li><a href="life.html#life-schedule">作息时间</a></li>
+          <li><a href="life.html#life-sports">运动场地</a></li>
+          <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-library">图书馆</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生必备</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#reg">报到</a></li>
+          <li><a href="essentials.html#military">军训</a></li>
+          <li><a href="essentials.html#uniform">三色衣</a></li>
+        </ul>
+      </li>
+      <li><a href="faq.html">常见问题</a></li>
+      <li><a href="about.html">关于我们</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="mainContent">
+  <header class="page-hero" id="top">
+    <div class="container">
+      <button class="sidebar-open" onclick="openNav()" aria-label="展开侧边栏">☰ 菜单</button>
+      <h1>场地介绍</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="main-text">
+
+        <h4>第一运动场</h4>
+        <p><img src="第一运动场.png" alt="第一运动场" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+        <p>室外田径场，设有足球场，主要供校足球队日常训练使用。旁边配有室外篮球场。</p>
+
+        <h4>第二运动场</h4>
+        <p><img src="第二运动场.jpeg" alt="第二运动场" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+        <p>室外田径场，设有足球场，可供学生日常足球活动使用。</p>
+
+        <h4>一号馆</h4>
+        <p><img src="一号馆.jpeg" alt="一号馆" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+        <p>室内运动馆，内设羽毛球场、乒乓球桌及排球场。旁边配有室外篮球场。</p>
+        <h4>二号馆</h4>
+        <p><img src="二号馆.png" alt="二号馆" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+        <p>室内运动馆，内设篮球场、羽毛球场、排球场及乒乓球桌。馆外也配有室外篮球场。</p>
+
+        <p style="margin-top:30px;"><a href="life.html#life-sports">← 返回校园生活</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 DYYZDocs · 都匀一中新生指南</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+function openNav(){document.getElementById('sideNav').style.width='280px';}
+function closeNav(){document.getElementById('sideNav').style.width='0';}
+function toggleGroup(btn){
+  var parent=btn.closest('.nav-group');
+  if(parent){parent.classList.toggle('open');
+  var sub=parent.querySelector('.nav-sublinks');
+  if(sub){sub.style.display=sub.style.display==='block'?'none':'block';}}
+}
+</script>
+</body>
+</html>
