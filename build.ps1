@@ -94,6 +94,7 @@ $nav = @'
         <ul class="nav-sublinks">
           <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
           <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
           <li><a href="day.html">走读</a></li>
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
@@ -288,6 +289,8 @@ $lifeBody = @'
       <p>介绍校内食堂分布、菜品种类与价格区间，以及充值、打饭的注意事项。</p>
       <h4 id="life-dorm">宿舍生活</h4>
       <p>说明宿舍几人间、床铺尺寸、基本设施与用电用水规定、熄灯时间等。</p>
+      <h4 id="life-forbidden">违禁品</h4>
+      <p>学校对带入校园的物品有明确规定，违反将按校规处理，报到前最好先自查。常见违禁品包括:<br>· 电子设备:手机、平板、电脑、智能手表等，通常需按规定统一保管或限定时段使用;<br>· 危险物品:管制刀具、棍棒及易燃易爆品(打火机、烟花爆竹等);<br>· 烟酒:香烟、酒精饮料及电子烟一律禁止;<br>· 违规电器:电热水壶、电热毯、电吹风等大功率或发热设备;<br>· 其他:宠物、扑克牌等赌博工具。<br>具体品类与处罚以学校最新规定和《学生手册》为准，不确定的物品可提前问班主任。</p>
       <h4 id="life-day">走读</h4>
       <p>家庭住址较近的同学可申请走读，通常需家长同意并办理相关手续，向班主任或政教处提交申请。走读生应注意上下学安全，严格遵守作息时间，不迟到不早退。住宿地址、离校时间、申请手续与租房成本等详细信息请查看<a href="day.html">走读专题页</a>。</p>
       <h4 id="life-schedule">作息时间</h4>
@@ -412,7 +415,7 @@ $mainBody = @'
       <a class="card" href="preread.html"><h3>看前须知</h3><p>这份指南是给谁的、信息准确性、使用建议。</p></a>
       <a class="card" href="essentials.html"><h3>新生须知</h3><p>报到、军训、三色衣、课程、选科、分班、考试。</p></a>
       <a class="card" href="courses.html"><h3>课程建议</h3><p>科目概览、选科建议、赋分制度。</p></a>
-      <a class="card" href="life.html"><h3>校园生活</h3><p>食堂、宿舍、走读、作息、运动、社团、图书馆。</p></a>
+      <a class="card" href="life.html"><h3>校园生活</h3><p>食堂、宿舍、违禁品、走读、作息、运动、社团、图书馆。</p></a>
       <a class="card" href="faq.html"><h3>常见问题</h3><p>新生最常问的问题与解答。</p></a>
       <a class="card" href="about.html"><h3>关于我们</h3><p>加入交流群，随时提问与交流。</p></a>
     </div>
