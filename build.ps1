@@ -1,4 +1,4 @@
-﻿# ============================================================
+# ============================================================
 # DYYZDocs 站点生成脚本
 # 将单页站点拆分为多页面站点,并生成主文件跳转导航
 # 运行: pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1
@@ -95,7 +95,7 @@ $nav = @'
           <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
           <li><a href="life.html#life-dorm">宿舍生活</a></li>
           <li><a href="life.html#life-forbidden">违禁品</a></li>
-          <li><a href="day.html">走读</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
           <li><a href="life.html#life-club">社团与活动</a></li>

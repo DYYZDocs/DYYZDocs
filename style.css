@@ -205,6 +205,9 @@ footer { padding: 32px 0; text-align: center; color: var(--text-muted); font-siz
   }
   .nav-close:hover { color: var(--text); background: var(--bg); }
 
+  /* 抽屉打开时隐藏悬浮的打开按钮(抽屉内已有关闭按钮) */
+  nav.open ~ .hamburger { display: none; }
+
   header.hero { padding: 100px 0 60px; }
   .hero h1 { font-size: 2rem; }
   .section-title { font-size: 1.6rem; }

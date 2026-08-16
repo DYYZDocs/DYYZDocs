@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,8 +8,7 @@
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
+<body><!-- ===== 左侧导航栏 ===== -->
 <nav id="sideNav">
   <div class="inner">
     <div class="nav-head">
@@ -22,36 +20,65 @@
       <li class="nav-group open">
         <div class="nav-group-head">
           <a href="preread.html">看前须知</a>
-          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
         <ul class="nav-sublinks">
-          <li><a href="preread.html#intro">使用建议</a></li>
+          <li><a href="preread.html#preread-audience">这份指南是给谁的</a></li>
+          <li><a href="preread.html#preread-accuracy">信息准确性</a></li>
+          <li><a href="preread.html#preread-howto">使用建议</a></li>
         </ul>
       </li>
-      <li class="nav-group">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#es-report">报到</a></li>
+          <li><a href="essentials.html#es-military">军训</a></li>
+          <li><a href="essentials.html#es-uniform">三色衣</a></li>
+          <li><a href="essentials.html#es-course">课程</a></li>
+          <li><a href="essentials.html#es-subject">选科</a></li>
+          <li><a href="essentials.html#es-class">分班</a></li>
+          <li><a href="essentials.html#es-exam">考试</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
         <div class="nav-group-head">
           <a href="courses.html">课程建议</a>
-          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
         <ul class="nav-sublinks">
-          <li><a href="courses.html#sub-yuwen">语文</a></li>
-          <li><a href="courses.html#sub-shuxue">数学</a></li>
-          <li><a href="courses.html#sub-yingyu">英语</a></li>
-          <li><a href="courses.html#sub-wuli">物理</a></li>
-          <li><a href="courses.html#chemistry">化学</a></li>
-          <li><a href="courses.html#sub-zhengzhi">政治</a></li>
-          <li><a href="courses.html#sub-lishi">历史</a></li>
-          <li><a href="courses.html#sub-dili">地理</a></li>
+          <li class="nav-group open">
+            <div class="nav-group-head">
+              <a href="courses.html#course-subjects">科目概览</a>
+              <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+            </div>
+            <ul class="nav-sublinks">
+              <li><a href="courses.html#sub-yuwen">语文</a></li>
+              <li><a href="courses.html#sub-shuxue">数学</a></li>
+              <li><a href="courses.html#sub-yingyu">英语</a></li>
+              <li><a href="courses.html#sub-wuli">物理</a></li>
+              <li><a href="courses.html#sub-huaxue">化学</a></li>
+              <li><a href="courses.html#sub-shengwu">生物</a></li>
+              <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+              <li><a href="courses.html#sub-lishi">历史</a></li>
+              <li><a href="courses.html#sub-dili">地理</a></li>
+            </ul>
+          </li>
+          <li><a href="courses.html#course-select">选科建议</a></li>
+          <li><a href="courses.html#course-score">赋分制度</a></li>
         </ul>
       </li>
-      <li class="nav-group">
+      <li class="nav-group open">
         <div class="nav-group-head">
           <a href="life.html">校园生活</a>
-          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
         <ul class="nav-sublinks">
           <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
           <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
           <li><a href="life.html#life-day">走读</a></li>
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
@@ -59,88 +86,88 @@
           <li><a href="life.html#life-library">图书馆</a></li>
         </ul>
       </li>
-      <li class="nav-group">
+      <li class="nav-group open">
         <div class="nav-group-head">
-          <a href="essentials.html">新生必备</a>
-          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▼</button>
+          <a href="faq.html">常见问题</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
         <ul class="nav-sublinks">
-          <li><a href="essentials.html#reg">报到</a></li>
-          <li><a href="essentials.html#military">军训</a></li>
-          <li><a href="essentials.html#uniform">三色衣</a></li>
+          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
+          <li><a href="faq.html#faq-card">一卡通/水卡挂失补办</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
         </ul>
       </li>
-      <li><a href="faq.html">常见问题</a></li>
-      <li><a href="about.html">关于我们</a></li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="about.html">关于我们</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="about.html#au-qqgroup">QQ群</a></li>
+          <li><a href="about.html#au-editor">编辑人</a></li>
+        </ul>
+      </li>
     </ul>
+    <div class="nav-foot">
+      <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
+    </div>
   </div>
 </nav>
 
-<div id="mainContent">
-  <header class="page-hero" id="top">
-    <div class="container">
-      <button class="sidebar-open" onclick="openNav()" aria-label="展开侧边栏">☰ 菜单</button>
-      <h1>高中物理生存指南</h1>
+<!-- 移动端:打开按钮 + 遮罩;桌面端:侧边栏收起后浮现的展开按钮 -->
+<button class="hamburger" onclick="openNav()" aria-label="打开菜单">☰</button>
+<button class="sidebar-open" onclick="toggleSidebar()" aria-label="展开侧边栏">»</button>
+<div class="overlay" id="overlay" onclick="closeNav()"></div><header class="page-hero" id="top">
+  <div class="container">
+    <h1>高中物理生存指南</h1>
+    <p class="subtitle">从直观到抽象、从单步到多步，看懂差异、找对方法，物理也能循序渐进。</p>
+  </div>
+</header><main>
+<section id="physics">
+  <div class="container">
+    <div class="plain-text">
+      <p>高中物理看似是声光热力电的分析，实则是套着情景的数学问题。</p>
+
+      <h4>一、初中物理与高中物理的区别</h4>
+      <p><strong>1. 从直观到抽象：</strong>初中物理相对直观，高中物理则高度抽象，如需要建立看不见的场的概念，大量使用矢量分解和方程组。</p>
+      <p><strong>2. 从单步到多步：</strong>初中往往一步公式出答案；高中一道题通常需要经历"受力分析、建系、列方程、联立求解、讨论结果"五个步骤。</p>
+      <p><strong>3. 从标量到矢量：</strong>初中只关心大小，高中必须引入"方向"。速度、力、加速度都有方向，方向变了也算变化。</p>
+      <p><strong>4. 从定性到定量：</strong>高中更注重物理过程的分析和定量计算，要求运用图像（如v-t图）来解决问题。</p>
+
+      <h4>二、高中三年物理学科的大致学习安排</h4>
+      <p><strong>1. 高一：</strong>是整个高中物理的基础和核心。主要学习运动学（质点、速度、加速度）、相互作用（重力、弹力、摩擦力）和牛顿运动定律。高一力学学好了，后面就是顺水推舟。</p>
+      <p><strong>2. 高二：</strong>本质上是力学在"场"这个新场景下的应用，属于换汤不换药。会学习静电场、恒定电流、磁场、电磁感应等。</p>
+      <p><strong>3. 高三：</strong>主要是整合力学、电磁学，并加入热学、光学、原子物理等模块，进行高考总复习。</p>
+      <p><strong>注：</strong>高中物理还包含能量观点、动量观点，这是解决复杂问题的另外两大观点。</p>
+
+      <h4>三、如何学好高中物理</h4>
+      <p><strong>1. 概念要吃透而非记住：</strong>学新概念要多问几个为什么。学完后尝试用自己的话给别人讲一遍，讲得明白才是真懂。</p>
+      <p><strong>2. 受力分析是基本功：</strong>无论学什么，归根结底都是受力分析。每道力学题动笔前先画受力图。</p>
+      <p><strong>3. 提前热身"数学工具"：</strong>高中物理大量用到三角函数、矢量运算和二次方程。开学前务必复习好这些数学工具，避免课上听不懂。</p>
+      <p><strong>4. 用好错题本与复盘：</strong>错题本不要抄全题，只记卡住思路的关键步骤。课前2分钟浏览教材，课后5分钟复盘（学了什么？解决了什么问题？错在哪？）。</p>
+
+      <h4>四、心理建设</h4>
+      <p><strong>1. 成绩波动是常态：</strong>高一第一次月考平均分四五十分、不及格都非常正常。这不是你变笨了，而是从"直觉思维"切换到"逻辑思维"必经的阵痛。</p>
+      <p><strong>2. 把"我不会"变成"我暂时还没想通"：</strong>物理不是靠天赋学的，是靠思考。花一节课想明白一道题，比抄十道题答案更有价值。</p>
+      <p><strong>3. 这是一场长跑：</strong>高中物理没那么简单，但也绝对没难到只有聪明人才能学。它考验的是耐心、静心思考以及犯错后重头再来的勇气。不放弃，一直在思考，高考拿高分的大有人在。</p>
+
+      <h4>五、难度分级</h4>
+      <p>如果按照大多数学生的学习体感和高考考查的综合难度，高中物理的难度排序大致如下（从难到易）：</p>
+      <p><strong>第一梯队（综合与思维巅峰）：</strong>电磁感应综合、力学综合题（牛顿定律+能量/动量）</p>
+      <p><strong>第二梯队（抽象与微观的"拦路虎"）：</strong>磁场（带电粒子在磁场中的运动）、近代物理/原子物理</p>
+      <p><strong>第三梯队（承上启下的"分水岭"）：</strong>电场、动量与动量守恒</p>
+      <p><strong>第四梯队（高中的"第一道坎"）：</strong>牛顿运动定律、曲线运动（平抛、圆周）</p>
+      <p><strong>第五梯队（规律性强但繁琐）：</strong>机械振动与机械波、恒定电流（电路）</p>
+      <p><strong>第六梯队（基础与送分）：</strong>直线运动（匀变速）、相互作用（重力、弹力、摩擦力）</p>
+
+      <p><a href="courses.html#sub-wuli">← 返回课程建议</a></p>
     </div>
-  </header>
+  </div>
+</section></main><footer>
+  © 2026 DYYZDocs
+</footer>
 
-  <main>
-    <div class="container">
-      <div class="main-text">
-        <p>高中物理看似是声光热力电的分析，实则是套着情景的数学问题。</p>
-
-        <h4>一、初中物理与高中物理的区别</h4>
-        <p><strong>1. 从直观到抽象：</strong>初中物理相对直观，高中物理则高度抽象，如需要建立看不见的场的概念，大量使用矢量分解和方程组。</p>
-        <p><strong>2. 从单步到多步：</strong>初中往往一步公式出答案；高中一道题通常需要经历"受力分析、建系、列方程、联立求解、讨论结果"五个步骤。</p>
-        <p><strong>3. 从标量到矢量：</strong>初中只关心大小，高中必须引入"方向"。速度、力、加速度都有方向，方向变了也算变化。</p>
-        <p><strong>4. 从定性到定量：</strong>高中更注重物理过程的分析和定量计算，要求运用图像（如v-t图）来解决问题。</p>
-
-        <h4>二、高中三年物理学科的大致学习安排</h4>
-        <p><strong>1. 高一：</strong>是整个高中物理的基础和核心。主要学习运动学（质点、速度、加速度）、相互作用（重力、弹力、摩擦力）和牛顿运动定律。高一力学学好了，后面就是顺水推舟。</p>
-        <p><strong>2. 高二：</strong>本质上是力学在"场"这个新场景下的应用，属于换汤不换药。会学习静电场、恒定电流、磁场、电磁感应等。</p>
-        <p><strong>3. 高三：</strong>主要是整合力学、电磁学，并加入热学、光学、原子物理等模块，进行高考总复习。</p>
-        <p><strong>注：</strong>高中物理还包含能量观点、动量观点，这是解决复杂问题的另外两大观点。</p>
-        <h4>三、如何学好高中物理</h4>
-        <p><strong>1. 概念要吃透而非记住：</strong>学新概念要多问几个为什么。学完后尝试用自己的话给别人讲一遍，讲得明白才是真懂。</p>
-        <p><strong>2. 受力分析是基本功：</strong>无论学什么，归根结底都是受力分析。每道力学题动笔前先画受力图。</p>
-        <p><strong>3. 提前热身"数学工具"：</strong>高中物理大量用到三角函数、矢量运算和二次方程。开学前务必复习好这些数学工具，避免课上听不懂。</p>
-        <p><strong>4. 用好错题本与复盘：</strong>错题本不要抄全题，只记卡住思路的关键步骤。课前2分钟浏览教材，课后5分钟复盘（学了什么？解决了什么问题？错在哪？）。</p>
-
-        <h4>四、心理建设</h4>
-        <p><strong>1. 成绩波动是常态：</strong>高一第一次月考平均分四五十分、不及格都非常正常。这不是你变笨了，而是从"直觉思维"切换到"逻辑思维"必经的阵痛。</p>
-        <p><strong>2. 把"我不会"变成"我暂时还没想通"：</strong>物理不是靠天赋学的，是靠思考。花一节课想明白一道题，比抄十道题答案更有价值。</p>
-        <p><strong>3. 这是一场长跑：</strong>高中物理没那么简单，但也绝对没难到只有聪明人才能学。它考验的是耐心、静心思考以及犯错后重头再来的勇气。不放弃，一直在思考，高考拿高分的大有人在。</p>
-
-        <h4>五、难度分级</h4>
-        <p>如果按照大多数学生的学习体感和高考考查的综合难度，高中物理的难度排序大致如下（从难到易）：</p>
-        <p><strong>第一梯队（综合与思维巅峰）：</strong>电磁感应综合、力学综合题（牛顿定律+能量/动量）</p>
-        <p><strong>第二梯队（抽象与微观的"拦路虎"）：</strong>磁场（带电粒子在磁场中的运动）、近代物理/原子物理</p>
-        <p><strong>第三梯队（承上启下的"分水岭"）：</strong>电场、动量与动量守恒</p>
-        <p><strong>第四梯队（高中的"第一道坎"）：</strong>牛顿运动定律、曲线运动（平抛、圆周）</p>
-        <p><strong>第五梯队（规律性强但繁琐）：</strong>机械振动与机械波、恒定电流（电路）</p>
-        <p><strong>第六梯队（基础与送分）：</strong>直线运动（匀变速）、相互作用（重力、弹力、摩擦力）</p>
-
-        <p style="margin-top:30px;"><a href="courses.html#sub-wuli">← 返回课程建议</a></p>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 DYYZDocs · 都匀一中新生指南</p>
-    </div>
-  </footer>
-</div>
-
-<script>
-function openNav(){document.getElementById('sideNav').style.width='280px';}
-function closeNav(){document.getElementById('sideNav').style.width='0';}
-function toggleGroup(btn){
-  var parent=btn.closest('.nav-group');
-  if(parent){parent.classList.toggle('open');
-  var sub=parent.querySelector('.nav-sublinks');
-  if(sub){sub.style.display=sub.style.display==='block'?'none':'block';}}
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
