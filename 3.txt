@@ -1,0 +1,45 @@
+
+<h4 id="life-sports">运动场地</h4>
+
+<ul>
+    <li><a href="#sports-detail1" style="color: #0066cc; text-decoration: underline;">第一运动场</a></li>
+    <li><a href="#sports-detail2" style="color: #0066cc; text-decoration: underline;">第二运动场</a></li>
+    <li><a href="#sports-detail3" style="color: #0066cc; text-decoration: underline;">一号馆</a></li>
+    <li><a href="#sports-detail4" style="color: #0066cc; text-decoration: underline;">二号馆</a></li>
+    <li><a href="#sports-time" style="color: #0066cc; text-decoration: underline;">开放时间</a></li>
+    <li><a href="#sports-rules" style="color: #0066cc; text-decoration: underline;">使用规则</a></li>
+</ul>
+
+<div id="sports-detail1" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>第一运动场</h5>
+    <img src="resources/第一运动场.png" alt="第一运动场"" style="max-width:100%; border-radius:6px;">
+    <p>室外田径场，设有足球场，主要供校足球队日常训练使用。旁边配有室外篮球场。</p>
+</div>
+
+<div id="sports-detail2" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>第二运动场</h5>
+    <img src="resources/第二运动场.jpeg" alt="第二运动场" style="max-width:100%; border-radius:6px;">
+    <p>室外田径场，设有足球场，可供学生日常足球活动使用。</p>
+</div>
+
+<div id="sports-detail3" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>一号馆</h5>
+    <img src="resources/一号馆.jpeg" alt="一号馆" style="max-width:100%; border-radius:6px;">
+    <p>室内运动馆，内设羽毛球场、乒乓球桌及排球场。旁边配有室外篮球场。</p>
+</div>
+
+<div id="sports-detail4" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>二号馆</h5>
+    <img src="resources/二号馆.png" alt="二号馆" style="max-width:100%; border-radius:6px;">
+    <p>室内运动馆，内设篮球场、羽毛球场、排球场及乒乓球桌。馆外也配有室外篮球场。</p>
+</div>
+
+<div id="sports-time" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>开放时间</h5>
+    <p>体育课期间正常开放；下午自由活动时段及星期天下午亦面向学生开放。</p>
+</div>
+
+<div id="sports-rules" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h5>使用规则</h5>
+    <p>请爱护场地器材，不得损坏公共设施。球拍、球类等运动器材需自备。</p>
+</div>
