@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="都匀一中新生指南 · 数学学习思维导图">
+<title>数学学习 - DYYZDocs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ================= 数学思维导图页专属样式 ================= */
+
+/* 难度配色:由绿到红 */
+.s1{color:#2e9e6b}.s15{color:#5aa469}.s2{color:#8fb339}.s3{color:#f0a832}.s35{color:#e8852f}.s4{color:#d95f4b}.s5{color:#c0392b}
+.nd{color:#98a1b3} /* 无难度评级的中性色 */
+
+/* 星级(支持半星:--fill 为填充宽度百分比) */
+.stars { position:relative; display:inline-block; font-size:.85rem; line-height:1; letter-spacing:1px; white-space:nowrap; }
+.stars-bg { color:#d8dce5; }
+.stars-fill { position:absolute; left:0; top:0; width:var(--fill,0%); overflow:hidden; white-space:nowrap; color:inherit; }
+
+/* 图例 */
+.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; margin:0 auto 22px; font-size:.82rem; color:var(--text-muted); }
+.legend .lg { display:inline-flex; align-items:center; gap:6px; }
+.legend .lg i { width:10px; height:10px; border-radius:3px; background:currentColor; flex-shrink:0; }
+.legend .lghalf { color:var(--text-muted); }
+.legend .stars { font-size:.75rem; }
+
+/* 缩放工具栏 */
+.map-tools { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 auto 18px; }
+.map-tools button {
+  min-width:34px; height:34px; padding:0 12px; border-radius:9px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  font-size:.95rem; cursor:pointer; box-shadow:var(--shadow); transition:all .2s;
+}
+.map-tools button:hover { border-color:var(--primary); color:var(--primary); }
+.map-tools .zv { min-width:52px; text-align:center; font-size:.85rem; color:var(--text-muted); }
+
+/* 导图容器 */
+.map-wrap {
+  overflow:auto; border:1px solid var(--border); border-radius:16px;
+  background:radial-gradient(circle, #e2e6f0 1px, transparent 1px) 0 0 / 26px 26px, #fbfcfe;
+  box-shadow:var(--shadow); padding:28px 6px 6px;
+}
+.map-hint { text-align:center; font-size:.82rem; color:var(--text-muted); margin-top:12px; }
+
+/* ---- 思维导图主干 ---- */
+.tree { display:flex; justify-content:center; min-width:2620px; padding:0 10px 30px; list-style:none; }
+.tree ul { display:flex; justify-content:center; position:relative; padding-top:26px; list-style:none; }
+.tree li { display:flex; flex-direction:column; align-items:center; position:relative; padding:26px 5px 0; }
+/* 主干连接线(经典树形) */
+.tree li::before, .tree li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:26px; border-top:2px solid #c9cfdd; }
+.tree li::after { right:auto; left:50%; border-left:2px solid #c9cfdd; }
+.tree li:only-child::before, .tree li:only-child::after { display:none; }
+.tree li:only-child { padding-top:0; }
+.tree li:first-child::before, .tree li:last-child::after { border:0 none; }
+.tree li:last-child::before { border-right:2px solid #c9cfdd; border-radius:0 8px 0 0; }
+.tree li:first-child::after { border-radius:8px 0 0 0; }
+.tree ul ul::before { content:""; position:absolute; top:0; left:50%; width:0; height:26px; border-left:2px solid #c9cfdd; }
+
+/* 中心节点 */
+.node-root {
+  display:inline-block; padding:16px 34px; border-radius:999px;
+  background:linear-gradient(135deg, var(--primary), var(--accent));
+  color:#fff; font-size:1.15rem; font-weight:700; letter-spacing:1px; box-shadow:var(--shadow);
+}
+/* 年级节点(点击可展开/收起该年级分支) */
+.node-grade {
+  padding:11px 34px; border-radius:999px; border:none; font-family:inherit;
+  color:#fff; font-size:1.02rem; font-weight:700; letter-spacing:3px;
+  box-shadow:var(--shadow); cursor:pointer; transition:filter .2s;
+}
+.node-grade:hover { filter:brightness(1.1); }
+.grade-arrow { display:inline-block; margin-left:10px; letter-spacing:0; font-size:.75rem; transition:transform .25s; }
+.grade.collapsed .grade-arrow { transform:rotate(-90deg); }
+.grade.collapsed .grade-body { display:none; }
+.g1 .node-grade { background:#2e9e6b; }
+.g2 .node-grade { background:var(--primary); }
+.g3 .node-grade { background:#7d5bd6; }
+
+/* 年级分支(竖向脊柱,自年级节点经肘部折线引出) */
+.grade-body { position:relative; margin-top:12px; padding-left:22px; border-left:2px solid #c9cfdd; display:flex; flex-direction:column; gap:18px; }
+.g1 .grade-body { border-left-color:rgba(46,158,107,.45); }
+.g2 .grade-body { border-left-color:rgba(43,92,230,.45); }
+.g3 .grade-body { border-left-color:rgba(125,91,214,.45); }
+/* 肘部:自年级节点底部中心垂下,横连至脊柱 */
+.grade-body::before { content:""; position:absolute; top:-12px; left:0; right:0; height:12px; border-bottom:2px solid #c9cfdd; }
+.grade-body::after { content:""; position:absolute; top:-12px; left:50%; width:0; height:12px; border-left:2px solid #c9cfdd; }
+.g1 .grade-body::before { border-bottom-color:rgba(46,158,107,.45); }
+.g1 .grade-body::after { border-left-color:rgba(46,158,107,.45); }
+.g2 .grade-body::before { border-bottom-color:rgba(43,92,230,.45); }
+.g2 .grade-body::after { border-left-color:rgba(43,92,230,.45); }
+.g3 .grade-body::before { border-bottom-color:rgba(125,91,214,.45); }
+.g3 .grade-body::after { border-left-color:rgba(125,91,214,.45); }
+
+/* 学期分支:学期节点 → 短竖线 → 知识点卡片行 */
+.branch { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; }
+.branch::before { content:""; position:absolute; left:-22px; top:28px; width:22px; border-top:2px solid #c9cfdd; }
+.b-adv::before { top:48px; }
+.g1 .branch::before { border-top-color:rgba(46,158,107,.45); }
+.g2 .branch::before { border-top-color:rgba(43,92,230,.45); }
+.g3 .branch::before { border-top-color:rgba(125,91,214,.45); }
+.b-drop { width:2px; height:12px; border-radius:1px; background:#c9cfdd; }
+.g1 .b-drop { background:rgba(46,158,107,.45); }
+.g2 .b-drop { background:rgba(43,92,230,.45); }
+.g3 .b-drop { background:rgba(125,91,214,.45); }
+.b-kids { display:flex; gap:12px; }
+
+/* 学期节点 */
+.node-sem {
+  min-width:112px; padding:9px 14px; text-align:center;
+  background:var(--surface); border:1px solid var(--border); border-top:4px solid #c9cfdd;
+  border-radius:12px; box-shadow:var(--shadow);
+}
+.g1 .node-sem { border-top-color:#2e9e6b; }
+.g2 .node-sem { border-top-color:var(--primary); }
+.g3 .node-sem { border-top-color:#7d5bd6; }
+.node-sem .t { font-size:.95rem; font-weight:700; }
+.node-sem .s { margin-top:2px; font-size:.72rem; color:var(--text-muted); }
+
+/* 知识点卡片 */
+.node-topic {
+  width:156px; padding:10px 11px; text-align:left;
+  background:var(--surface); border:1px solid var(--border); border-left:4px solid currentColor;
+  border-radius:10px; box-shadow:var(--shadow);
+}
+.node-topic .t { font-size:.88rem; font-weight:700; line-height:1.4; color:var(--text); }
+.node-topic .stars { margin-top:5px; }
+.node-topic .adv { margin-top:6px; font-size:.72rem; line-height:1.55; color:var(--text-muted); }
+.node-topic .kw { margin-top:5px; font-size:.7rem; line-height:1.55; color:var(--text-muted); }
+.node-topic .sub { display:flex; align-items:center; gap:8px; margin-top:5px; }
+.node-topic .sub .stars { font-size:.78rem; }
+.node-topic .subi { flex:1; font-size:.72rem; color:var(--text-muted); }
+
+/* 分组卡片(高三下:压轴题冲刺 / 二三轮复习) */
+.node-group { width:262px; }
+.node-group .grow { margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); }
+.node-group .gn { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.8rem; font-weight:600; color:var(--text); }
+.node-group .gx { margin-top:2px; font-size:.7rem; color:var(--text-muted); }
+
+/* 学长建议 */
+.node-advice {
+  width:252px; padding:12px 14px; text-align:left;
+  background:#fffaf0; border:1px dashed #e2c98e; border-radius:12px; box-shadow:var(--shadow);
+}
+.node-advice .t { font-size:.85rem; font-weight:700; color:#a9761f; margin-bottom:6px; }
+.node-advice .a { font-size:.75rem; line-height:1.7; color:#8a6a33; }
+
+@media (max-width: 768px) {
+  .map-tools { flex-wrap:wrap; }
+}
+</style>
+</head>
+<body><!-- ===== 左侧导航栏 ===== -->
+<nav id="sideNav">
+  <div class="inner">
+    <div class="nav-head">
+      <a href="index.html" class="logo">DYYZ<span>Docs</span></a>
+      <button class="nav-close" onclick="closeNav()" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="nav-tag">都匀一中 · 新生指南</div>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="preread.html">看前须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="preread.html#preread-audience">这份指南是给谁的</a></li>
+          <li><a href="preread.html#preread-accuracy">信息准确性</a></li>
+          <li><a href="preread.html#preread-howto">使用建议</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#es-report">报到</a></li>
+          <li><a href="essentials.html#es-military">军训</a></li>
+          <li><a href="essentials.html#es-uniform">三色衣</a></li>
+          <li><a href="essentials.html#es-course">课程</a></li>
+          <li><a href="essentials.html#es-subject">选科</a></li>
+          <li><a href="essentials.html#es-class">分班</a></li>
+          <li><a href="essentials.html#es-exam">考试</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="courses.html">课程建议</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li class="nav-group open">
+            <div class="nav-group-head">
+              <a href="courses.html#course-subjects">科目概览</a>
+              <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+            </div>
+            <ul class="nav-sublinks">
+              <li><a href="courses.html#sub-yuwen">语文</a></li>
+              <li><a href="courses.html#sub-shuxue">数学</a></li>
+              <li><a href="courses.html#sub-yingyu">英语</a></li>
+              <li><a href="courses.html#sub-wuli">物理</a></li>
+              <li><a href="courses.html#sub-huaxue">化学</a></li>
+              <li><a href="courses.html#sub-shengwu">生物</a></li>
+              <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+              <li><a href="courses.html#sub-lishi">历史</a></li>
+              <li><a href="courses.html#sub-dili">地理</a></li>
+            </ul>
+          </li>
+          <li><a href="courses.html#course-select">选科建议</a></li>
+          <li><a href="courses.html#course-score">赋分制度</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="life.html">校园生活</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
+          <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
+          <li><a href="day.html">走读</a></li>
+          <li><a href="life.html#life-schedule">作息时间</a></li>
+          <li><a href="life.html#life-sports">运动场地</a></li>
+          <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-library">图书馆</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="faq.html">常见问题</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="about.html">关于我们</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="about.html#au-qqgroup">QQ群</a></li>
+          <li><a href="about.html#au-editor">编辑人</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-foot">
+      <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 移动端:打开按钮 + 遮罩;桌面端:侧边栏收起后浮现的展开按钮 -->
+<button class="hamburger" onclick="openNav()" aria-label="打开菜单">☰</button>
+<button class="sidebar-open" onclick="toggleSidebar()" aria-label="展开侧边栏">»</button>
+<div class="overlay" id="overlay" onclick="closeNav()"></div><header class="page-hero" id="top">
+  <div class="container">
+    <h1>数学学习思维导图</h1>
+    <p class="subtitle">一张图看懂高中数学三年：各学期学什么、难在哪、怎么学，附学长建议与书单。</p>
+  </div>
+</header><main>
+<section id="math-map">
+  <div class="container">
+
+    <!-- 1. 思维导图 -->
+    <h3 class="sub-title"><span class="num">01</span>三年学习思维导图</h3>
+    <p class="sub-sub">以学期为枝干展开学习内容与难度星级，每个年级附学长建议；点击"高一 / 高二 / 高三"节点可展开或收起该年级内容。卡片左侧色条与星级表示难度，由绿到红、由易到难。难度为编辑经验性评级，仅供参考。</p>
+
+    <!-- 图例 -->
+    <div class="legend">
+      <span class="lg s1"><i></i>★ 基础入门</span>
+      <span class="lg s2"><i></i>★★ 较为简单</span>
+      <span class="lg s3"><i></i>★★★ 中等难度</span>
+      <span class="lg s4"><i></i>★★★★ 难度较大</span>
+      <span class="lg s5"><i></i>★★★★★ 极具挑战</span>
+      <span class="lg lghalf"><span class="stars s15" style="--fill:30%"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span> 半星介于两档之间</span>
+    </div>
+
+    <!-- 缩放工具 -->
+    <div class="map-tools">
+      <span>缩放</span>
+      <button onclick="mmZoomOut()" aria-label="缩小">−</button>
+      <span class="zv" id="mmZoomVal">100%</span>
+      <button onclick="mmZoomIn()" aria-label="放大">＋</button>
+      <button onclick="mmZoomFit()">适应宽度</button>
+    </div>
+
+    <!-- 思维导图 -->
+    <div class="map-wrap" id="mmWrap">
+      <ul class="tree" id="mmTree">
+        <li>
+          <div class="node-root">📐 高中数学学习</div>
+          <ul>
+            <!-- ===== 高一 ===== -->
+            <li class="grade g1">
+              <button class="node-grade" onclick="mmToggleGrade(this)" aria-expanded="true" aria-label="展开或收起高一内容">高一<span class="grade-arrow">▾</span></button>
+              <div class="grade-body">
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高一上册</div><div class="s">初高中衔接 · 打好地基</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic s1">
+                      <div class="t">集合</div>
+                      <span class="stars" style="--fill:20%" title="难度 1 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">概念辨析为主，注意空集与分类讨论</div>
+                    </div>
+                    <div class="node-topic s3">
+                      <div class="t">不等式</div>
+                      <span class="stars" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">吃透基本不等式取等条件，熟练含参讨论</div>
+                    </div>
+                    <div class="node-topic s15">
+                      <div class="t">指数函数与对数函数</div>
+                      <span class="stars" style="--fill:30%" title="难度 1.5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">抓住指对互化与图象变换，少死记硬背</div>
+                    </div>
+                    <div class="node-topic s3">
+                      <div class="t">三角函数</div>
+                      <span class="stars" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">单位圆是根基，公式与恒等变换要熟练</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高一下册</div><div class="s">向量登场 · 培养空间感</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic s2">
+                      <div class="t">平面向量</div>
+                      <span class="stars" style="--fill:40%" title="难度 2 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">理解基底思想，向量是几何的代数翻译</div>
+                    </div>
+                    <div class="node-topic s1">
+                      <div class="t">复数</div>
+                      <span class="stars" style="--fill:20%" title="难度 1 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">送分板块，概念题争取零失误</div>
+                    </div>
+                    <div class="node-topic s3">
+                      <div class="t">立体几何（几何方法）</div>
+                      <span class="stars" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">多画图多想象，空间感比背结论重要</div>
+                    </div>
+                    <div class="node-topic s15">
+                      <div class="t">统计概率初步</div>
+                      <span class="stars" style="--fill:30%" title="难度 1.5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">分清模型读懂定义，计算细心即拿分</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch b-adv">
+                  <div class="node-advice">
+                    <div class="t"> 学长建议</div>
+                    <div class="a">· 夯实基础</div>
+                    <div class="a">· 预习后期知识</div>
+                    <div class="a">· 适应高中数学难度</div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- ===== 高二 ===== -->
+            <li class="grade g2">
+              <button class="node-grade" onclick="mmToggleGrade(this)" aria-expanded="true" aria-label="展开或收起高二内容">高二<span class="grade-arrow">▾</span></button>
+              <div class="grade-body">
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高二上册</div><div class="s">几何代数并进 · 难度爬坡</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic s35">
+                      <div class="t">空间向量与立体几何</div>
+                      <span class="stars" style="--fill:70%" title="难度 3.5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">建系找坐标是核心，把几何问题代数化</div>
+                    </div>
+                    <div class="node-topic s3">
+                      <div class="t">直线和圆的方程</div>
+                      <span class="stars" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">数形结合，善用圆的几何性质</div>
+                    </div>
+                    <div class="node-topic s5">
+                      <div class="t">圆锥曲线</div>
+                      <span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">联立＋韦达是主旋律，几何先行、运算跟上</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高二下册</div><div class="s">两大压轴板块登场</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic s4">
+                      <div class="t">数列</div>
+                      <span class="stars" style="--fill:80%" title="难度 4 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">通项与求和两大主线，错位相减、裂项相消</div>
+                    </div>
+                    <div class="node-topic s5">
+                      <div class="t">一元函数的导数及其应用</div>
+                      <span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">压轴常客，分类讨论与函数性质是核心</div>
+                    </div>
+                    <div class="node-topic s4">
+                      <div class="t">计数原理</div>
+                      <span class="stars" style="--fill:80%" title="难度 4 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">加法乘法原理分清，排列组合重在模型</div>
+                    </div>
+                    <div class="node-topic s3">
+                      <div class="t">随机变量及其分布</div>
+                      <span class="stars" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">分布列、期望与方差，常见分布要熟</div>
+                    </div>
+                    <div class="node-topic s2">
+                      <div class="t">成对数据的统计分析</div>
+                      <span class="stars" style="--fill:40%" title="难度 2 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">回归与独立性检验，按步骤细心计算</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch b-adv">
+                  <div class="node-advice">
+                    <div class="t"> 学长建议</div>
+                    <div class="a">· 适当拔高</div>
+                    <div class="a">· 熟练各种题型</div>
+                    <div class="a">· 吃透教材</div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- ===== 高三 ===== -->
+            <li class="grade g3">
+              <button class="node-grade" onclick="mmToggleGrade(this)" aria-expanded="true" aria-label="展开或收起高三内容">高三<span class="grade-arrow">▾</span></button>
+              <div class="grade-body">
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高三上学期</div><div class="s">一轮复习 · 全面综合</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic s4">
+                      <div class="t">导数综合</div>
+                      <span class="stars" style="--fill:80%" title="难度 4 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="kw">极值点偏移 · 数值估计 · 零点个数 · 端点效应 · 与多板块综合</div>
+                      <div class="adv">按题型专题突破，总结每类题的通法</div>
+                    </div>
+                    <div class="node-topic s5">
+                      <div class="t">解析几何综合</div>
+                      <span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="kw">求参数 · 求面积大小 · 求点或直线个数 · 多板块综合</div>
+                      <div class="adv">运算化简能力决定上限，勤算多练</div>
+                    </div>
+                    <div class="node-topic s5">
+                      <div class="t">数列综合</div>
+                      <span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span>
+                      <div class="adv">放缩、构造与递推综合，重在积累证明思路</div>
+                    </div>
+                    <div class="node-topic nd">
+                      <div class="t">立体几何综合</div>
+                      <div class="sub"><span class="subi">求二面角大小</span><span class="stars s3" style="--fill:60%" title="难度 3 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span></div>
+                      <div class="sub"><span class="subi">求二面角范围</span><span class="stars s4" style="--fill:80%" title="难度 4 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span></div>
+                      <div class="adv">二面角大小是保分题，范围需动态思维</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch">
+                  <div class="node-sem"><div class="t">高三下学期</div><div class="s">压轴冲刺 · 二三轮收尾</div></div>
+                  <div class="b-drop"></div>
+                  <div class="b-kids">
+                    <div class="node-topic node-group s5">
+                      <div class="t">压轴题冲刺</div>
+                      <div class="grow">
+                        <div class="gn">新定义<span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span></div>
+                        <div class="gx">如 2024 新高考一卷、2026 高考二卷</div>
+                      </div>
+                      <div class="grow">
+                        <div class="gn">概率难题<span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span></div>
+                        <div class="gx">如 2025 高考二卷</div>
+                      </div>
+                      <div class="grow">
+                        <div class="gn">非常规圆锥曲线<span class="stars" style="--fill:100%" title="难度 5 星"><span class="stars-bg">☆☆☆☆☆</span><span class="stars-fill">★★★★★</span></span></div>
+                        <div class="gx">如 2026 高考二卷</div>
+                      </div>
+                      <div class="adv">读懂新情境、抽象建模，训练临场应变</div>
+                    </div>
+                    <div class="node-topic node-group nd">
+                      <div class="t">二三轮复习</div>
+                      <div class="grow">
+                        <div class="gn">教材概念回顾</div>
+                        <div class="gx">回归教材，查漏补缺</div>
+                      </div>
+                      <div class="grow">
+                        <div class="gn">易错点复习</div>
+                        <div class="gx">错题本再过一遍</div>
+                      </div>
+                      <div class="grow">
+                        <div class="gn">冷考点回顾</div>
+                        <div class="gx">如质数概念，扫盲防意外失分</div>
+                      </div>
+                      <div class="adv">临近高考，稳住节奏，回归基础</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="branch b-adv">
+                  <div class="node-advice">
+                    <div class="t"> 学长建议</div>
+                    <div class="a">· 适当学习拓展知识</div>
+                    <div class="a">· 提高刷题速度与熟练度，增大练习量</div>
+                    <div class="a">· 可依据自身能力决定是否接触一卷地区试题套路</div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <p class="map-hint">提示：左右拖动上方区域查看完整导图，可用缩放按钮查看全貌或细节，点击"高一 / 高二 / 高三"节点可展开收起对应年级。</p>
+
+  </div>
+</section>
+
+<section id="math-method">
+  <div class="container">
+
+    <!-- 2. 学习方法 -->
+    <h3 class="sub-title"><span class="num">02</span>学习方法</h3>
+    <p class="sub-sub">方法与题海缺一不可</p>
+    <div class="plain-text">
+      <h4>回归教材，吃透概念</h4>
+      <p>高考题源于教材又高于教材。先把定义、定理、公式的来龙去脉弄明白，再谈刷题。</p>
+      <h4> 重视错题，复盘归因</h4>
+      <p>不要将错题本做的满满当当来忽悠自己，重视错题，意味着搞懂出错的原因，题型背后的套路，若遇上新题型，也值得记录下思路与技巧</p>
+      <h4>限时训练，模拟考场</h4>
+      <p>小题练速度、大题练节奏，平时如高考，高考如平时。</p>
+      <h4>专题突破 + 套卷结合</h4>
+      <p>一轮重专题、二轮重套卷，用模拟考暴露的薄弱点回到专题补漏。</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="math-books">
+  <div class="container">
+
+    <!-- 3. 书籍推荐 -->
+    <h3 class="sub-title"><span class="num">03</span>书籍推荐</h3>
+    <p class="sub-sub">按用途分组推荐，请结合自身学情与所在考区选择版本，宁精勿滥。</p>
+    <div class="plain-text">
+      <h4>套题模拟 · 熟悉考试</h4>
+      <p><strong>《数学真题全刷》</strong>(朱昊鲲)真题分类训练，含基础 2000 与决胜 800 两档。<br><strong>《金考卷》《天利38套》《一数核心卷》</strong>全真套卷，适合限时自测。</p>
+      <h4>专题拔高 · 板块深挖</h4>
+      <p><strong>《新高考数学你真的掌握了吗》（第二版）（推荐概率与立体几何，圆锥曲线）</strong>按板块深挖题型与方法，适合专题攻坚。<strong>浙大出版的《XX的秘密》（推荐圆锥曲线进阶版）</strong>也适合深入各个板块学习</p>
+      <h4>压轴拓展 · 学有余力</h4>
+      <p><strong>《更高更妙的高中数学思想与方法》</strong>(蔡小雄)压轴题与思想方法。<br><strong>《奥数教程》</strong>(单墫、熊斌)拓展数学视野，适合兴趣浓厚者。<strong>《高中数学竞赛培优教程 一试》</strong>通过对数学竞赛一试的学习，有助于解决压轴题，拓展数学思维</p>
+      <h4>小题速练 · 选填提速</h4>
+      <p><strong>《小题狂做》</strong>选填限时训练，练速度与准确率。</p>
+    </div>
+    <p class="plain-text" style="text-align:center; max-width:720px; margin-top:26px; font-size:.88rem; color:var(--text-muted);">以上推荐基于学生群体口碑，请结合自身学情与考区(新高考卷/老高考卷)选择；教辅宁精勿滥，吃透一本胜过囤十本。</p>
+
+  </div>
+</section></main><footer>
+  © 2026 DYYZDocs
+</footer>
+
+<script src="script.js"></script>
+<script>
+/* 年级分支展开/收起 */
+function mmToggleGrade(btn) {
+  var li = btn.parentElement;
+  var collapsed = li.classList.toggle('collapsed');
+  btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+}
+/* 思维导图缩放 */
+var mmZ = 1;
+function mmApply() {
+  document.getElementById('mmTree').style.zoom = mmZ;
+  document.getElementById('mmZoomVal').textContent = Math.round(mmZ * 100) + '%';
+}
+function mmZoomIn() { mmZ = Math.min(1.5, Math.round((mmZ + 0.1) * 10) / 10); mmApply(); }
+function mmZoomOut() { mmZ = Math.max(0.3, Math.round((mmZ - 0.1) * 10) / 10); mmApply(); }
+function mmZoomFit() {
+  var wrap = document.getElementById('mmWrap');
+  var tree = document.getElementById('mmTree');
+  var base = tree.offsetWidth / mmZ; /* 还原缩放前的自然宽度 */
+  mmZ = Math.max(0.3, Math.min(1, (wrap.clientWidth - 24) / base));
+  mmZ = Math.round(mmZ * 100) / 100;
+  mmApply();
+}
+</script>
+</body>
+</html>
