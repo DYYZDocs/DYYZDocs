@@ -11,7 +11,7 @@
 | `essentials.html` | 新生须知 |
 | `courses.html` | 课程建议(科目概览 9 科 · 选课建议 · 赋分制度，整合单页) |
 | `life.html` | 校园生活 |
-| `activities.html` | 校内活动(文化艺术活动周 · 美食节 · 远足) |
+| `activities.html` | 校内活动(文化艺术活动周 · 美食节 · 远足 · 运动会) |
 | `faq.html` | 常见问题 |
 | `about.html` | 关于我们 |
 | `style.css` | 全站共享样式 |
