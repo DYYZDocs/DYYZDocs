@@ -104,6 +104,17 @@ $nav = @'
       </li>
       <li class="nav-group open">
         <div class="nav-group-head">
+          <a href="activities.html">校内活动</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="activities.html#act-culture">文化艺术活动周</a></li>
+          <li><a href="activities.html#act-food">美食节</a></li>
+          <li><a href="activities.html#act-hike">远足</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
           <a href="faq.html">常见问题</a>
           <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
@@ -341,6 +352,30 @@ New-Page -name 'day.html' -title '走读 - DYYZDocs' -desc '都匀一中新生�
   -body $dayBody
 
 # ============================================================
+# 4.6 校内活动
+# ============================================================
+$activitiesBody = @'
+<section id="activities">
+  <div class="container">
+    <div class="plain-text">
+      <h4 id="act-culture">文化艺术活动周</h4>
+      <p>文化艺术活动周是学校定期举办的校园文化盛会，通常持续一周左右，期间会集中开展文艺汇演、合唱比赛、书法绘画展、摄影展、课本剧与戏剧表演、社团成果展示等活动。三个年级部一般会提前协商时间与场地，尽量不影响正常教学秩序。</p>
+      <p>想上台展示的同学可以在活动前留意班级群与社团通知，向班主任或对应社团报名参加节目初审；擅长幕后工作的同学也可以报名担任主持、场务、宣传、道具等工作，同样是很好的锻炼机会。具体时间、报名方式与节目要求以学校及年级部通知为准。</p>
+      <h4 id="act-food">美食节</h4>
+      <p>美食节期间，各班级或社团会在学校指定区域设摊，售卖自制小吃、饮品、甜点等，摊位收入一般用于班级或社团的活动经费。现场通常还会有套圈、猜谜、投壶等小游戏，气氛比较热闹，是放松心情的好时机。</p>
+      <p>需要注意:参与摆摊要遵守学校对用电、用火与食品卫生的规定，食材与制作过程务必保证安全；购买时理性消费，留意价格；活动结束后各班负责清理本摊位卫生，把场地还原干净。美食节的具体时间、摊位申请流程与经营规则以学校通知为准。</p>
+      <h4 id="act-hike">远足</h4>
+      <p>学校会不定期组织年级远足活动，一般选在春秋两季天气凉爽的时段，以班级为单位徒步出行，走近自然，磨炼毅力，也顺便放松一下被课业绷紧的神经。路线与距离由学校统一规划，全程有老师带队。</p>
+      <p>参加远足建议做好以下准备:<br>1. 穿舒适、合脚的运动鞋，尽量不穿新鞋;<br>2. 备足饮用水和少量干粮，不要带太多负重;<br>3. 贵州天气多变，随身带好雨具，做好防晒;<br>4. 紧跟队伍，不擅自离队、不单独行动，身体不适及时向带队老师报告。<br>具体时间、路线与注意事项以学校通知为准。</p>
+    </div>
+  </div>
+</section>
+'@
+New-Page -name 'activities.html' -title '校内活动 - DYYZDocs' -desc '都匀一中新生指南 · 校内活动' `
+  -hero (New-Hero -h1 '校内活动' -sub '文化艺术、美食与远足，高中生活的调味剂。') `
+  -body $activitiesBody
+
+# ============================================================
 # 5. 常见问题
 # ============================================================
 $faqBody = @'
@@ -421,6 +456,7 @@ $mainBody = @'
       <a class="card" href="essentials.html"><h3>新生须知</h3><p>报到、军训、三色衣、课程、选科、分班、考试。</p></a>
       <a class="card" href="courses.html"><h3>课程建议</h3><p>科目概览、选科建议、赋分制度。</p></a>
       <a class="card" href="life.html"><h3>校园生活</h3><p>食堂、宿舍、违禁品、走读、作息、运动、社团、图书馆。</p></a>
+      <a class="card" href="activities.html"><h3>校内活动</h3><p>文化艺术活动周、美食节、远足。</p></a>
       <a class="card" href="faq.html"><h3>常见问题</h3><p>新生最常问的问题与解答。</p></a>
       <a class="card" href="about.html"><h3>关于我们</h3><p>加入交流群，随时提问与交流。</p></a>
     </div>

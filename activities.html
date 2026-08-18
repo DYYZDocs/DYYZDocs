@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="都匀一中新生指南 · 校内活动">
+<title>校内活动 - DYYZDocs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><!-- ===== 左侧导航栏 ===== -->
+<nav id="sideNav">
+  <div class="inner">
+    <div class="nav-head">
+      <a href="index.html" class="logo">DYYZ<span>Docs</span></a>
+      <button class="nav-close" onclick="closeNav()" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="nav-tag">都匀一中 · 新生指南</div>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="preread.html">看前须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="preread.html#preread-audience">这份指南是给谁的</a></li>
+          <li><a href="preread.html#preread-accuracy">信息准确性</a></li>
+          <li><a href="preread.html#preread-howto">使用建议</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#es-report">报到</a></li>
+          <li><a href="essentials.html#es-military">军训</a></li>
+          <li><a href="essentials.html#es-uniform">三色衣</a></li>
+          <li><a href="essentials.html#es-course">课程</a></li>
+          <li><a href="courses.html#course-select">选科</a></li>
+          <li><a href="essentials.html#es-class">分班</a></li>
+          <li><a href="essentials.html#es-exam">考试</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="courses.html">课程建议</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li class="nav-group open">
+            <div class="nav-group-head">
+              <a href="courses.html#course-subjects">科目概览</a>
+              <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+            </div>
+            <ul class="nav-sublinks">
+              <li><a href="courses.html#sub-yuwen">语文</a></li>
+              <li><a href="courses.html#sub-shuxue">数学</a></li>
+              <li><a href="courses.html#sub-yingyu">英语</a></li>
+              <li><a href="courses.html#sub-wuli">物理</a></li>
+              <li><a href="courses.html#sub-huaxue">化学</a></li>
+              <li><a href="courses.html#sub-shengwu">生物</a></li>
+              <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+              <li><a href="courses.html#sub-lishi">历史</a></li>
+              <li><a href="courses.html#sub-dili">地理</a></li>
+            </ul>
+          </li>
+          <li><a href="courses.html#course-select">选科建议</a></li>
+          <li><a href="courses.html#course-score">赋分制度</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="life.html">校园生活</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
+          <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
+          <li><a href="life.html#life-schedule">作息时间</a></li>
+          <li><a href="life.html#life-sports">运动场地</a></li>
+          <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-library">图书馆</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="activities.html">校内活动</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="activities.html#act-culture">文化艺术活动周</a></li>
+          <li><a href="activities.html#act-food">美食节</a></li>
+          <li><a href="activities.html#act-hike">远足</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="faq.html">常见问题</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
+          <li><a href="faq.html#faq-card">一卡通/水卡挂失补办</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="about.html">关于我们</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="about.html#au-qqgroup">QQ群</a></li>
+          <li><a href="about.html#au-editor">编辑人</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-foot">
+      <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 移动端:打开按钮 + 遮罩;桌面端:侧边栏收起后浮现的展开按钮 -->
+<button class="hamburger" onclick="openNav()" aria-label="打开菜单">☰</button>
+<button class="sidebar-open" onclick="toggleSidebar()" aria-label="展开侧边栏">»</button>
+<div class="overlay" id="overlay" onclick="closeNav()"></div><header class="page-hero" id="top">
+  <div class="container">
+    <h1>校内活动</h1>
+    <p class="subtitle">文化艺术、美食与远足，高中生活的调味剂。</p>
+  </div>
+</header><main>
+<section id="activities">
+  <div class="container">
+    <div class="plain-text">
+      <h4 id="act-culture">文化艺术活动周</h4>
+      <p>文化艺术活动周是学校定期举办的校园文化盛会，通常持续一周左右，期间会集中开展文艺汇演、合唱比赛、书法绘画展、摄影展、课本剧与戏剧表演、社团成果展示等活动。三个年级部一般会提前协商时间与场地，尽量不影响正常教学秩序。</p>
+      <p>想上台展示的同学可以在活动前留意班级群与社团通知，向班主任或对应社团报名参加节目初审；擅长幕后工作的同学也可以报名担任主持、场务、宣传、道具等工作，同样是很好的锻炼机会。具体时间、报名方式与节目要求以学校及年级部通知为准。</p>
+      <h4 id="act-food">美食节</h4>
+      <p>美食节期间，各班级或社团会在学校指定区域设摊，售卖自制小吃、饮品、甜点等，摊位收入一般用于班级或社团的活动经费。现场通常还会有套圈、猜谜、投壶等小游戏，气氛比较热闹，是放松心情的好时机。</p>
+      <p>需要注意:参与摆摊要遵守学校对用电、用火与食品卫生的规定，食材与制作过程务必保证安全；购买时理性消费，留意价格；活动结束后各班负责清理本摊位卫生，把场地还原干净。美食节的具体时间、摊位申请流程与经营规则以学校通知为准。</p>
+      <h4 id="act-hike">远足</h4>
+      <p>学校会不定期组织年级远足活动，一般选在春秋两季天气凉爽的时段，以班级为单位徒步出行，走近自然，磨炼毅力，也顺便放松一下被课业绷紧的神经。路线与距离由学校统一规划，全程有老师带队。</p>
+      <p>参加远足建议做好以下准备:<br>1. 穿舒适、合脚的运动鞋，尽量不穿新鞋;<br>2. 备足饮用水和少量干粮，不要带太多负重;<br>3. 贵州天气多变，随身带好雨具，做好防晒;<br>4. 紧跟队伍，不擅自离队、不单独行动，身体不适及时向带队老师报告。<br>具体时间、路线与注意事项以学校通知为准。</p>
+    </div>
+  </div>
+</section></main><footer>
+  © 2026 DYYZDocs
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
