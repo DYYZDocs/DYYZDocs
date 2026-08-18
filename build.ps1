@@ -99,6 +99,7 @@ $nav = @'
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
           <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-art">艺术课抢课</a></li>
           <li><a href="life.html#life-library">图书馆</a></li>
         </ul>
       </li>
@@ -314,6 +315,8 @@ $lifeBody = @'
       <p>介绍操场、篮球场、羽毛球场、体育馆等场地的开放时间与使用规则。</p>
       <h4 id="life-club">社团与活动</h4>
       <p>学生会、各类社团与校园活动的纳新时间和参与方式，丰富课余生活。</p>
+      <h4 id="life-art">艺术课抢课</h4>
+      <p>艺术课是高中美育课程的一部分，通常需要修满一定课时或学分。学校每学期会开设音乐、美术、书法、摄影、舞蹈、戏剧等多门艺术选修课，一般在开学初通过校内选课系统统一开放选课，热门课程名额有限、先到先得。抢课经验:提前确认开放时间并定好闹钟、准备多个备选课程、尽量用电脑保持网络通畅、选课前看好上课时间地点避免冲突、没抢到还有补选或下学期机会。具体以学校通知为准。</p>
       <h4 id="life-library">图书馆</h4>
       <p>图书馆开放时间、借阅规则与自习座位管理，学会用好这一资源。</p>
     </div>
@@ -459,7 +462,7 @@ $mainBody = @'
       <a class="card" href="preread.html"><h3>看前须知</h3><p>这份指南是给谁的、信息准确性、使用建议。</p></a>
       <a class="card" href="essentials.html"><h3>新生须知</h3><p>报到、军训、三色衣、课程、选科、分班、考试。</p></a>
       <a class="card" href="courses.html"><h3>课程建议</h3><p>科目概览、选科建议、赋分制度。</p></a>
-      <a class="card" href="life.html"><h3>校园生活</h3><p>食堂、宿舍、违禁品、走读、作息、运动、社团、图书馆。</p></a>
+      <a class="card" href="life.html"><h3>校园生活</h3><p>食堂、宿舍、违禁品、走读、作息、运动、社团、艺术课抢课、图书馆。</p></a>
       <a class="card" href="activities.html"><h3>校内活动</h3><p>文化艺术活动周、美食节、远足、运动会。</p></a>
       <a class="card" href="faq.html"><h3>常见问题</h3><p>新生最常问的问题与解答。</p></a>
       <a class="card" href="about.html"><h3>关于我们</h3><p>加入交流群，随时提问与交流。</p></a>
