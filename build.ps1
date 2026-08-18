@@ -1,4 +1,4 @@
-﻿# ============================================================
+# ============================================================
 # DYYZDocs 站点生成脚本
 # 将单页站点拆分为多页面站点,并生成主文件跳转导航
 # 运行: pwsh -NoProfile -ExecutionPolicy Bypass -File build.ps1
@@ -54,7 +54,7 @@ $nav = @'
           <li><a href="essentials.html#es-military">军训</a></li>
           <li><a href="essentials.html#es-uniform">三色衣</a></li>
           <li><a href="essentials.html#es-course">课程</a></li>
-          <li><a href="essentials.html#es-subject">选科</a></li>
+          <li><a href="courses.html#course-select">选科</a></li>
           <li><a href="essentials.html#es-class">分班</a></li>
           <li><a href="essentials.html#es-exam">考试</a></li>
         </ul>
@@ -95,7 +95,7 @@ $nav = @'
           <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
           <li><a href="life.html#life-dorm">宿舍生活</a></li>
           <li><a href="life.html#life-forbidden">违禁品</a></li>
-          <li><a href="day.html">走读</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
           <li><a href="life.html#life-club">社团与活动</a></li>
@@ -214,8 +214,6 @@ $essentialsBody = @'
       <p>都匀一中的三种校服分别代表不同年级，分别为红、黄、蓝三色，每个年级都有各自的年级部，关于假期、校内活动等事件由三个年级部一起协商并作出协调。</p>
       <h4 id="es-course">课程</h4>
       <p>高一课程包括语文、数学、外语等必修科目，以及新高考下的其他科目。课程进度比初中明显加快，建议尽早适应节奏，重视课堂效率与课后预习复习。</p>
-      <h4 id="es-subject">选科</h4>
-      <p>贵州实行新高考"3+1+2"模式:语数外为必考，再从物理、历史中选择 1 门作为首选科目，从政治、地理、化学、生物中选择 2 门作为再选科目。建议结合兴趣、优势学科与目标专业方向综合决定。</p>
       <h4 id="es-class">分班</h4>
       <p>入学初会进行分班，通常综合参考入学成绩等因素;选科确定后可能再次重新分班。请以学校通知为准，不必过度焦虑，分班只是开始，后续的努力更重要。</p>
       <h4 id="es-exam">考试</h4>
@@ -263,24 +261,28 @@ $coursesBody = @'
     <h3 class="sub-title" id="course-select"><span class="num">02</span>选科建议</h3>
     <p class="sub-sub">"3+1+2"中，"1"要在物理与历史之间二选一，这是最关键的一步。</p>
     <div class="plain-text">
+      <h4>3+1+2 模式</h4>
+      <p>贵州实行新高考"3+1+2"模式:语数外为必考，再从物理、历史中选择 1 门作为首选科目，从政治、地理、化学、生物中选择 2 门作为再选科目。建议结合兴趣、优势学科与目标专业方向综合决定。同时本校通常只设立物理+化学+任意一门赋分科目组合和史政地组合，几乎不建议选择一些奇葩组合（不排除走班上课可能）。</p>
       <h4>物理方向</h4>
       <p>面向理工、医学、农学等大多有选科要求的专业，适合逻辑思维强、理科基础好的同学。常搭配"物理+化学"这类专业覆盖率高的组合，将来填报志愿时选择面更宽。</p>
       <h4>历史方向</h4>
       <p>以人文、社科、语言类专业为主，适合记忆与文字表达有优势的同学。组合选择较为灵活，竞争分布相对均衡，同样能通往不错的专业与高校。</p>
-      <h4>选科原则</h4>
-      <p>贵州省实行新高考"3+1+2"模式。选科前建议结合个人兴趣、优势学科与目标专业方向综合决定，不要盲目跟风"热门组合"。选科一旦确定中途调整成本较高，请认真对待选科宣讲与咨询环节。</p>
     </div>
 
     <!-- 3. 赋分制度 -->
     <h3 class="sub-title" id="course-score"><span class="num">03</span>赋分制度</h3>
-    <p class="sub-sub">只有"再选科目"(政治、地理、化学、生物)按等级赋分计入高考总分。</p>
+    <p class="sub-sub">只有再选科目(政治、地理、化学、生物)按等级赋分计入高考总分。</p>
     <div class="plain-text">
       <h4>计分方式</h4>
-      <p>高考中，语文、数学、外语与首选科目(物理或历史)按原始分直接计入总分;只有再选科目(政治、地理、化学、生物)实行等级赋分，依据的是全省考生排名而非卷面分。</p>
-      <h4>等级划分</h4>
-      <p>赋分按排名比例划分为五个等级:前 15% 为 A 档，赋分区间 100~86 分;前 50% 为 B 档，85~71 分;前 85% 为 C 档，70~56 分;前 98% 为 D 档，55~41 分;最后 2% 为 E 档，40~30 分，赋分下限为 30 分。</p>
-      <h4>排名决定赋分</h4>
-      <p>也就是说，赋分结果取决于你在同科考生中的相对位置，而不只是卷面分数。因此选科时也要考虑同科考生的整体水平，合理评估自身优势。以上比例与区间为通用参考，请以贵州省教育考试院最新公布为准。</p>
+      <p>语文、数学、外语与首选科目(物理/历史)按卷面原始分直接计入总分；政治、地理、化学、生物 4 门再选科目实行等级赋分，每科满分 100 分、起点 30 分，依据的是全省同科考生排名而非卷面分。</p>
+      <h4>五个等级</h4>
+      <p>每科考生按卷面分从高到低划分为 A、B、C、D、E 五档，人数比例分别约为 15%、35%、35%、13%、2%，对应赋分区间为：A 档 100~86 分、B 档 85~71 分、C 档 70~56 分、D 档 55~41 分、E 档 40~30 分。</p>
+      <p><img src="fufen-table.png" alt="各等级人数比例与赋分区间对照表" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+      <p style="text-align:center; font-size:.88rem; color:#5b6472; margin-top:-4px;">各等级人数比例与赋分区间对照表（来源：贵州省招生考试院）</p>
+      <h4>换算规则</h4>
+      <p>考生在其所在等级内按等比例法则换算为等级分（1 分 1 档），卷面分越高等级分越高，全省位次保持不变。赋分看的是相对排名而非卷面分，选科时建议参考同科考生整体水平，具体以贵州省招生考试院最新公布为准。</p>
+      <p><img src="fufen-formula.png" alt="等级分换算公式" style="max-width:100%; border-radius:6px; margin:10px 0;"></p>
+      <p style="text-align:center; font-size:.88rem; color:#5b6472; margin-top:-4px;">等级分换算公式（等比例转换法则）</p>
     </div>
 
   </div>
@@ -429,7 +431,7 @@ $mainHero = @'
 <!-- ===== Hero ===== -->
 <header class="hero" id="top">
   <div class="container">
-    <div class="avatar">🎓</div>
+    <div class="avatar"><img src="preview.png" alt="都匀一中" style="width:100%; height:100%; border-radius:50%; object-fit:cover;"></div>
     <h1>欢迎来到都匀一中</h1>
     <p class="subtitle">DYYZDocs · 新生生活指导与课程建议</p>
     <p class="intro">为初入都匀一中的你整理的一份学习与生活指南:从报到注册到新高考选科，从食堂宿舍到社团活动，一站式解答你的大多数疑问。</p>
