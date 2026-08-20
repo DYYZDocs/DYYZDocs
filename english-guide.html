@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="都匀一中新生指南 · 高中英语学习指南">
+<title>高中英语学习指南 - DYYZDocs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><!-- ===== 左侧导航栏 ===== -->
+<nav id="sideNav">
+  <div class="inner">
+    <div class="nav-head">
+      <a href="index.html" class="logo">DYYZ<span>Docs</span></a>
+      <button class="nav-close" onclick="closeNav()" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="nav-tag">都匀一中 · 新生指南</div>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="preread.html">看前须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="preread.html#preread-audience">这份指南是给谁的</a></li>
+          <li><a href="preread.html#preread-accuracy">信息准确性</a></li>
+          <li><a href="preread.html#preread-howto">使用建议</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#es-report">报到</a></li>
+          <li><a href="essentials.html#es-military">军训</a></li>
+          <li><a href="essentials.html#es-uniform">三色衣</a></li>
+          <li><a href="essentials.html#es-course">课程</a></li>
+          <li><a href="courses.html#course-select">选科</a></li>
+          <li><a href="essentials.html#es-class">分班</a></li>
+          <li><a href="essentials.html#es-exam">考试</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="courses.html">课程建议</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li class="nav-group open">
+            <div class="nav-group-head">
+              <a href="courses.html#course-subjects">科目概览</a>
+              <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+            </div>
+            <ul class="nav-sublinks">
+              <li><a href="courses.html#sub-yuwen">语文</a></li>
+              <li><a href="courses.html#sub-shuxue">数学</a></li>
+              <li><a href="courses.html#sub-yingyu">英语</a></li>
+              <li><a href="courses.html#sub-wuli">物理</a></li>
+              <li><a href="courses.html#sub-huaxue">化学</a></li>
+              <li><a href="courses.html#sub-shengwu">生物</a></li>
+              <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+              <li><a href="courses.html#sub-lishi">历史</a></li>
+              <li><a href="courses.html#sub-dili">地理</a></li>
+            </ul>
+          </li>
+          <li><a href="courses.html#course-select">选科建议</a></li>
+          <li><a href="courses.html#course-score">赋分制度</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="life.html">校园生活</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
+          <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
+          <li><a href="life.html#life-schedule">作息时间</a></li>
+          <li><a href="life.html#life-sports">运动场地</a></li>
+          <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-art">艺术课抢课</a></li>
+          <li><a href="life.html#life-library">图书馆</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="activities.html">校内活动</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="activities.html#act-culture">文化艺术活动周</a></li>
+          <li><a href="activities.html#act-food">美食节</a></li>
+          <li><a href="activities.html#act-hike">远足</a></li>
+          <li><a href="activities.html#act-sports">运动会</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="faq.html">常见问题</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
+          <li><a href="faq.html#faq-card">一卡通/水卡挂失补办</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="about.html">关于我们</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="about.html#au-qqgroup">QQ群</a></li>
+          <li><a href="about.html#au-editor">编辑人</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-foot">
+      <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 移动端:打开按钮 + 遮罩;桌面端:侧边栏收起后浮现的展开按钮 -->
+<button class="hamburger" onclick="openNav()" aria-label="打开菜单">☰</button>
+<button class="sidebar-open" onclick="toggleSidebar()" aria-label="展开侧边栏">»</button>
+<div class="overlay" id="overlay" onclick="closeNav()"></div><header class="page-hero" id="top">
+  <div class="container">
+    <h1>高中英语学习指南</h1>
+    <p class="subtitle">单词打底、阅读主线、听力日常，英语不靠天赋，靠日积月累。</p>
+  </div>
+</header><main>
+<section id="english">
+  <div class="container">
+    <div class="plain-text">
+      <p>英语是高中投入产出比最高的学科之一：它不靠天赋，靠的是日复一日的积累。单词是地基，阅读是主线，听力是日常，三者相辅相成。下面从四个方面说说高中英语该怎么学。</p>
+
+      <h4>一、注重课本单词记忆，以音节记词并掌握派生词</h4>
+      <p><strong>1. 课本单词是根基：</strong>先把课本单词表吃透，再谈课外拓展。每天固定时段（如早读）背记新词，同时滚动复习旧词，防止前背后忘。</p>
+      <p><strong>2. 以音节记词：</strong>不要逐个字母死记。按音节拆分单词（如 in-ter-na-tion-al），结合音标与发音记忆，读得准才记得牢，顺带还能练听力与口语。</p>
+      <p><strong>3. 掌握派生词：</strong>背一个词，顺便记住它的词根词缀家族。如 act → action、active、activity、actor；care → careful、careless、carefully。借助词根词缀成串记忆，词汇量成倍增长，阅读中遇到"熟词生义"也能从容应对。</p>
+      <p><strong>4. 放进句子记：</strong>把单词放在短语或例句中记忆，比孤立背诵更牢固，还能一并掌握搭配与用法。</p>
+
+      <h4>二、大量进行阅读训练，限时完成题目</h4>
+      <p><strong>1. 阅读是考试重头：</strong>阅读理解与完形填空分值占比高，语感和词汇量都要靠大量阅读练出来，每天保持训练量。</p>
+      <p><strong>2. 限时完成：</strong>平时做题就掐表，在规定时间内完成，模拟考场节奏（如一篇阅读控制在 8 分钟左右，具体以老师要求为准）。限时能暴露速度与正确率的短板，比不限时慢慢磨更有效。</p>
+      <p><strong>3. 做完必复盘：</strong>对完答案不算结束，要分析错因——是单词不认识、长难句读不懂，还是定位出错、凭感觉选。带着问题重读文章，才不算白做。</p>
+      <p><strong>4. 保持做题量：</strong>每天至少一篇完形或两篇阅读，坚持一段时间，速度和准确率都会有肉眼可见的提升。</p>
+
+      <h4>三、从阅读中拓展学习，主动查询生词</h4>
+      <p><strong>1. 阅读是最好的词汇书：</strong>题目做完，文章别丢。圈出文中不认识的词，自己动手查词典，弄清词义、音标、词性与例句，主动学习胜过被动等老师讲。</p>
+      <p><strong>2. 整理生词本：</strong>把反复出现、影响理解的高频生词记入生词本，定期回看。优先记"关键词"，不必一网打尽所有生僻词。</p>
+      <p><strong>3. 积累地道表达：</strong>文章里的好词好句随手摘抄，日后用在作文里，阅读与写作一举两得。</p>
+      <p><strong>4. 由题及文，精读进阶：</strong>长难句拆解、段落主旨归纳，都是比做题更进一步的阅读训练。挑几篇好文章做精读，收获会更大。</p>
+
+      <h4>四、定时完成英语听力，熟记高频词汇</h4>
+      <p><strong>1. 定时训练磨耳朵：</strong>听力靠坚持输入，固定时段练习（如每天晚自习后或周末固定时间），保持频率，耳朵才不生疏。</p>
+      <p><strong>2. 精听与泛听结合：</strong>错题对应的材料要反复精听，逐句听懂为止；平时可泛听课文录音、英语新闻等，适应不同语速与口音。</p>
+      <p><strong>3. 熟记高频词汇：</strong>时间、数字、地点、校园生活、天气、交通等听力场景词汇出现频率极高，要专项熟记，做到听到即反应，不在心里来回翻译。</p>
+      <p><strong>4. 听完跟读：</strong>听力材料也是练发音的好素材，跟读模仿语音语调，听、说一起进步。</p>
+
+      <p><a href="courses.html#sub-yingyu">← 返回课程建议</a></p>
+    </div>
+  </div>
+</section></main><footer>
+  © 2026 DYYZDocs
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
