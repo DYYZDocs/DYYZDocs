@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="都匀一中新生指南 · 认识生物">
+<title>认识生物 - DYYZDocs</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><!-- ===== 左侧导航栏 ===== -->
+<nav id="sideNav">
+  <div class="inner">
+    <div class="nav-head">
+      <a href="index.html" class="logo">DYYZ<span>Docs</span></a>
+      <button class="nav-close" onclick="closeNav()" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="nav-tag">都匀一中 · 新生指南</div>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="preread.html">看前须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="preread.html#preread-audience">这份指南是给谁的</a></li>
+          <li><a href="preread.html#preread-accuracy">信息准确性</a></li>
+          <li><a href="preread.html#preread-howto">使用建议</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="essentials.html">新生须知</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="essentials.html#es-report">报到</a></li>
+          <li><a href="essentials.html#es-military">军训</a></li>
+          <li><a href="essentials.html#es-uniform">三色衣</a></li>
+          <li><a href="essentials.html#es-course">课程</a></li>
+          <li><a href="courses.html#course-select">选科</a></li>
+          <li><a href="essentials.html#es-class">分班</a></li>
+          <li><a href="essentials.html#es-exam">考试</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="courses.html">课程建议</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li class="nav-group open">
+            <div class="nav-group-head">
+              <a href="courses.html#course-subjects">科目概览</a>
+              <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+            </div>
+            <ul class="nav-sublinks">
+              <li><a href="courses.html#sub-yuwen">语文</a></li>
+              <li><a href="courses.html#sub-shuxue">数学</a></li>
+              <li><a href="courses.html#sub-yingyu">英语</a></li>
+              <li><a href="courses.html#sub-wuli">物理</a></li>
+              <li><a href="courses.html#sub-huaxue">化学</a></li>
+              <li><a href="courses.html#sub-shengwu">生物</a></li>
+              <li><a href="courses.html#sub-zhengzhi">政治</a></li>
+              <li><a href="courses.html#sub-lishi">历史</a></li>
+              <li><a href="courses.html#sub-dili">地理</a></li>
+            </ul>
+          </li>
+          <li><a href="courses.html#course-select">选科建议</a></li>
+          <li><a href="courses.html#course-score">赋分制度</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="life.html">校园生活</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
+          <li><a href="life.html#life-dorm">宿舍生活</a></li>
+          <li><a href="life.html#life-forbidden">违禁品</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
+          <li><a href="life.html#life-schedule">作息时间</a></li>
+          <li><a href="life.html#life-sports">运动场地</a></li>
+          <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-art">艺术课抢课</a></li>
+          <li><a href="life.html#life-library">图书馆</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="activities.html">校内活动</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="activities.html#act-culture">文化艺术活动周</a></li>
+          <li><a href="activities.html#act-food">美食节</a></li>
+          <li><a href="activities.html#act-hike">远足</a></li>
+          <li><a href="activities.html#act-sports">运动会</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="faq.html">常见问题</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
+          <li><a href="faq.html#faq-card">一卡通/水卡挂失补办</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
+        </ul>
+      </li>
+      <li class="nav-group open">
+        <div class="nav-group-head">
+          <a href="about.html">关于我们</a>
+          <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
+        </div>
+        <ul class="nav-sublinks">
+          <li><a href="about.html#au-qqgroup">QQ群</a></li>
+          <li><a href="about.html#au-editor">编辑人</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-foot">
+      <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 移动端:打开按钮 + 遮罩;桌面端:侧边栏收起后浮现的展开按钮 -->
+<button class="hamburger" onclick="openNav()" aria-label="打开菜单">☰</button>
+<button class="sidebar-open" onclick="toggleSidebar()" aria-label="展开侧边栏">»</button>
+<div class="overlay" id="overlay" onclick="closeNav()"></div><header class="page-hero" id="top">
+  <div class="container">
+    <h1>认识生物</h1>
+    <p class="subtitle">用时间换稳定，用积累换分数——生物的回报与投入成正比。</p>
+  </div>
+</header><main>
+<section id="biology">
+  <div class="container">
+    <div class="plain-text">
+      <p>生物是理科，但不是靠"聪明"取胜的学科。它对逻辑思维和推理能力的要求低于物理和化学，更多是记忆与积累。生物的特色一句话就能概括：投入时间就有回报，夯实基础就稳定拿分。</p>
+
+      <h4>一、高中生物学什么</h4>
+      <p>高中生物对比初中生物，会进入更加微观的领域，以细胞为主，阐释许多生命活动的原理；宏观领域也会更加深入，认识生物圈的各种相互作用，包括但不限于碳循环、信息交流等。选择性必修三还会进入基因层面，了解一些先进的科学知识。</p>
+      <p>高中生物会有更多的实验内容。在实践中，你能更加真切地体会到生命的神奇，感叹造物主的伟大。</p>
+
+      <h4>二、学科特色——需要投入，但投入就有回报</h4>
+      <p>生物作为赋分学科，相信大家不会为它投入太多时间，但矛盾的是，生物是一门非常需要投入的学科。但请先不要害怕，我会告诉你生物哪里不同。</p>
+      <p>作为一门理科，生物需要逻辑思维、推理能力，但要求低于物理和化学，更多的是记忆内容。不像物理化学，你可能理解了，但是脑子转不过来、不会运用；生物只要投入时间记知识点、刷一些题，你的生物成绩就会非常稳定。并且，只要前期足够努力、夯实基础，在高三你会腾出很多时间学习其他科目，只需要偶尔巩固一下知识即可。</p>
+
+      <h4>三、学习方法</h4>
+      <p><strong>1. 建立系统性思维：</strong>一切的生物知识都围绕着生物本身展开，而生物体又是依靠各种各样的组织、系统相互作用而存在的。所以，一定要建立一张关系网，厘清各种知识点之间的相互关系，答题时培养整体意识，就不会出现漏答、错答的情况了。</p>
+      <p><strong>2. 死记硬背真的可行：</strong>很多人一听到"死记硬背"，可能就会觉得这种学习方法太落后了，不予采纳。但对高中生物来说，不死记硬背的人绝对拿不到高分。无论是选择题还是大题，都会出现许多许多的知识点：记不住会丢分，记错了会丢分，记不准确还是会丢分。只要记住了，做很多题就会行云流水、一眼秒杀，大题也不会被莫名其妙地扣分。因此，平常上课老师勾画的知识点、作业题里面出现的点，都需要积累起来。它们看起来可能很冷门、很边角，但真正考到的时候，一个字可能就是两分的差距。</p>
+      <p><strong>3. 积累答题模板：</strong>有些填空题不是教材原文直接挖空，而是一种出题套路，这种套路的答题方式就需要在平常的作业、试卷中积累。刚开始你可能会觉得"凭什么这么说才给分啊""他怎么想到的啊"，但抱怨没用，做得多了，套路自然就清晰了，答题就会更有方向，踩分更准确。</p>
+
+      <h4>四、什么人适合学习生物</h4>
+      <p><strong>1. 文科比较差的：</strong>政史地真的学不了的，或者是政治历史和化学生物差不多的，优先推荐物化生。因为生物赋分一定会赋得更高，而政治、地理可能会出现赋分变低的情况。</p>
+      <p><strong>2. 想学理科的中等生：</strong>生物绝对是最好抓分的科目。中等生其他的比不过，但生物这一门完全可以不被落下，甚至成为你的优势学科、拉分学科。</p>
+      <p><strong>3. 想学物理方向但理科思维一般的：</strong>很多人都想选物理方向，但其实物理、数学、化学都比较一般、不太突出，反而语文和英语学着更轻松。在物化政、物化地、物化生之间纠结的话，推荐生物：一方面，生物学习不要求很高的理科思维、好拿分；另一方面，它保留理科思考的模式，不会在学习中出现转换不了思路的情况。</p>
+
+      <h4>五、谁不要学生物</h4>
+      <p><strong>1. 选历史方向的</strong>（不多解释）。</p>
+      <p><strong>2. 对政治、地理很有优势的同学：</strong>不要想着物化生是主流就硬挤，一定要选自己最有把握的组合，不要随波逐流。</p>
+      <p><strong>3. 特别讨厌生物的：</strong>不喜欢就没动力，哪怕生物好拿分，可能也不会及格的。</p>
+
+      <p style="margin-top:20px; padding:12px 16px; background:#f3f6fa; border-left:4px solid var(--primary); border-radius:4px;"><strong>总结：</strong>生物难度不大，但对投入要求高，也是投入越多收获越多的学科。并且高中生物知识非常有趣，不管你最后是否选择生物，都希望你可以从这门学科中感受生命的奇妙，体验生物学的乐趣。</p>
+
+      <p><a href="courses.html#sub-shengwu">← 返回课程建议</a></p>
+    </div>
+  </div>
+</section></main><footer>
+  © 2026 DYYZDocs
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
