@@ -25,8 +25,10 @@ $pages = @(
   'faq.html',
   'about.html',
   'math.html',
+  'english-guide.html',
   'physics-guide.html',
-  'chemistry-guide.html'
+  'chemistry-guide.html',
+  'biology-guide.html'
 )
 
 # ---------- 唯一权威左侧导航栏 ----------
@@ -106,6 +108,7 @@ $canonicalNav = @'
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
           <li><a href="life.html#life-club">社团与活动</a></li>
+          <li><a href="life.html#life-radio">广播站</a></li>
           <li><a href="life.html#life-art">艺术课抢课</a></li>
           <li><a href="life.html#life-library">图书馆</a></li>
         </ul>
@@ -180,8 +183,9 @@ foreach ($name in $pages) {
     Write-Host "  [WARN] 缺少页面: $name"
     continue
   }
-  $content = ([System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)) -replace "`r`n", "`n"
-  $orig = $content
+  $raw = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
+  $content = $raw -replace "`r`n", "`n"
+  $orig = $raw
 
   if ([regex]::IsMatch($content, $navPattern)) {
     $content = [regex]::Replace($content, $navPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $canonicalNav }, 1)
@@ -213,7 +217,7 @@ $idMap = @{}
 $contentMap = @{}
 
 foreach ($f in $allHtml) {
-  $c = [System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)
+  $c = ([System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)) -replace "`r`n", "`n"
   $contentMap[$f.Name] = $c
   $idMap[$f.Name] = @([regex]::Matches($c, 'id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
 }

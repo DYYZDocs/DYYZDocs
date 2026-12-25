@@ -11,8 +11,10 @@
 | `essentials.html` | 新生须知 |
 | `courses.html` | 课程建议（科目概览 9 科 · 选科建议 · 赋分制度） |
 | `math.html` | 专题页：数学学习思维导图 |
+| `english-guide.html` | 专题页：高中英语学习指南 |
 | `physics-guide.html` | 专题页：高中物理生存指南 |
 | `chemistry-guide.html` | 专题页：认识化学 |
+| `biology-guide.html` | 专题页：认识生物 |
 | `life.html` | 校园生活（食堂、宿舍、违禁品、走读、作息、运动场地、社团、艺术课抢课、图书馆） |
 | `day.html` | 专题页：走读 |
 | `activities.html` | 校内活动（文化艺术活动周 · 美食节 · 远足 · 运动会） |
@@ -57,4 +59,4 @@ python -m http.server 8000
    powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
    ```
    （若使用 PowerShell 7：`pwsh -NoProfile -File .\build.ps1`）
-3. 脚本会自动将统一的导航栏与页脚同步到全部 12 个页面，并检查失效链接/锚点、缺失本地图片、`alt` 属性以及未闭合标签。
+3. 脚本会自动将统一的导航栏与页脚同步到全部 14 个页面，并检查失效链接/锚点、缺失本地图片、`alt` 属性以及未闭合标签。

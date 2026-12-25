@@ -87,8 +87,10 @@ function restoreNavState() {
 const SUBPAGE_ALIAS = {
   'day.html': 'life.html#life-day',
   'math.html': 'courses.html#sub-shuxue',
+  'english-guide.html': 'courses.html#sub-yingyu',
   'physics-guide.html': 'courses.html#sub-wuli',
   'chemistry-guide.html': 'courses.html#sub-huaxue',
+  'biology-guide.html': 'courses.html#sub-shengwu',
 };
 
 function expandAncestors(el) {
@@ -202,11 +204,13 @@ const SEARCH_INDEX = [
   { title: '数学', cat: '科目概览', url: 'courses.html#sub-shuxue', kw: '逻辑 运算 错题' },
   { title: '数学学习思维导图（专题）', cat: '专题页', url: 'math.html', kw: '导图 难度 星级 高一 高二 高三 书单 教辅 真题全刷 圆锥曲线 导数' },
   { title: '英语', cat: '科目概览', url: 'courses.html#sub-yingyu', kw: '词汇 听力 口语 阅读' },
+  { title: '高中英语学习指南（专题）', cat: '专题页', url: 'english-guide.html', kw: '单词 音节 派生词 阅读 完形 听力 生词本' },
   { title: '物理', cat: '科目概览', url: 'courses.html#sub-wuli', kw: '力学 电磁 抽象' },
   { title: '高中物理生存指南（专题）', cat: '专题页', url: 'physics-guide.html', kw: '受力分析 矢量 动量 能量 电磁感应 难度梯队' },
   { title: '化学', cat: '科目概览', url: 'courses.html#sub-huaxue', kw: '方程式 实验 薛定谔' },
   { title: '认识化学（专题）', cat: '专题页', url: 'chemistry-guide.html', kw: '无机 有机 反应原理 物质结构 特例' },
   { title: '生物', cat: '科目概览', url: 'courses.html#sub-shengwu', kw: '教材 细节 概念' },
+  { title: '认识生物（专题）', cat: '专题页', url: 'biology-guide.html', kw: '细胞 实验 系统性思维 答题模板 赋分' },
   { title: '政治', cat: '科目概览', url: 'courses.html#sub-zhengzhi', kw: '大题 框架 排除法 选择题 关键词' },
   { title: '历史', cat: '科目概览', url: 'courses.html#sub-lishi', kw: '材料 史实 小论文 唯物史观' },
   { title: '地理', cat: '科目概览', url: 'courses.html#sub-dili', kw: '自然地理 人文地理 答题模板 图表' },
@@ -221,6 +225,7 @@ const SEARCH_INDEX = [
   { title: '作息时间', cat: '校园生活', url: 'life.html#life-schedule', kw: '6:30 6:50 10:40 11:10 11:30 闭寝 亮灯 熄灯 午休 晚自习' },
   { title: '运动场地', cat: '校园生活', url: 'life.html#life-sports', kw: '第一运动场 第二运动场 一号馆 二号馆 羽毛球 乒乓球 篮球 足球 排球 体育馆' },
   { title: '社团与学生会', cat: '校园生活', url: 'life.html#life-club', kw: '志愿时长 舞蹈 书法 戏剧 新闻 辩论 哲学社' },
+  { title: '广播站', cat: '校园生活', url: 'life.html#life-radio', kw: '校园广播电视台 播音员 点歌 德馨楼 主持' },
   { title: '艺术课抢课', cat: '校园生活', url: 'life.html#life-art', kw: '美育 微信 家长 陶艺 绘画 乐理 吉他 钢琴' },
   { title: '图书馆', cat: '校园生活', url: 'life.html#life-library', kw: '德馨楼 书库 借书 续借 电子阅览室 耳机 华为书屋 老书库 奶茶店' },
 
@@ -316,8 +321,10 @@ const PAGE_ORDER = [
 const SUBPAGE_PARENT = {
   'day.html': { url: 'life.html#life-day', title: '校园生活 · 走读' },
   'math.html': { url: 'courses.html#sub-shuxue', title: '课程建议 · 数学' },
+  'english-guide.html': { url: 'courses.html#sub-yingyu', title: '课程建议 · 英语' },
   'physics-guide.html': { url: 'courses.html#sub-wuli', title: '课程建议 · 物理' },
   'chemistry-guide.html': { url: 'courses.html#sub-huaxue', title: '课程建议 · 化学' },
+  'biology-guide.html': { url: 'courses.html#sub-shengwu', title: '课程建议 · 生物' },
 };
 
 function setupPager() {
