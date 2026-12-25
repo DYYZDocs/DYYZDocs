@@ -149,6 +149,7 @@ $canonicalNav = @'
       </li>
     </ul>
     <div class="nav-foot">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深浅色模式">☾ 深色模式</button>
       <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
     </div>
   </div>

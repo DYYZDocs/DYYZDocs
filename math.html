@@ -16,7 +16,7 @@
 
 /* 星级(支持半星:--fill 为填充宽度百分比) */
 .stars { position:relative; display:inline-block; font-size:.85rem; line-height:1; letter-spacing:1px; white-space:nowrap; }
-.stars-bg { color:#d8dce5; }
+.stars-bg { color:var(--stars-bg); }
 .stars-fill { position:absolute; left:0; top:0; width:var(--fill,0%); overflow:hidden; white-space:nowrap; color:inherit; }
 
 /* 图例 */
@@ -39,7 +39,7 @@
 /* 导图容器 */
 .map-wrap {
   overflow:auto; border:1px solid var(--border); border-radius:16px;
-  background:radial-gradient(circle, #e2e6f0 1px, transparent 1px) 0 0 / 26px 26px, #fbfcfe;
+  background:radial-gradient(circle, var(--map-dot) 1px, transparent 1px) 0 0 / 26px 26px, var(--map-bg);
   box-shadow:var(--shadow); padding:28px 16px 16px;
 }
 .map-stage { position:relative; margin:0 auto; overflow:hidden; }
@@ -50,19 +50,19 @@
 .tree ul { display:flex; justify-content:center; position:relative; padding-top:26px; list-style:none; }
 .tree li { display:flex; flex-direction:column; align-items:center; position:relative; padding:26px 5px 0; }
 /* 主干连接线(经典树形) */
-.tree li::before, .tree li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:26px; border-top:2px solid #c9cfdd; }
-.tree li::after { right:auto; left:50%; border-left:2px solid #c9cfdd; }
+.tree li::before, .tree li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:26px; border-top:2px solid var(--tree-line); }
+.tree li::after { right:auto; left:50%; border-left:2px solid var(--tree-line); }
 .tree li:only-child::before, .tree li:only-child::after { display:none; }
 .tree li:only-child { padding-top:0; }
 .tree li:first-child::before, .tree li:last-child::after { border:0 none; }
-.tree li:last-child::before { border-right:2px solid #c9cfdd; border-radius:0 8px 0 0; }
+.tree li:last-child::before { border-right:2px solid var(--tree-line); border-radius:0 8px 0 0; }
 .tree li:first-child::after { border-radius:8px 0 0 0; }
-.tree ul ul::before { content:""; position:absolute; top:0; left:50%; width:0; height:26px; border-left:2px solid #c9cfdd; }
+.tree ul ul::before { content:""; position:absolute; top:0; left:50%; width:0; height:26px; border-left:2px solid var(--tree-line); }
 
 /* 中心节点 */
 .node-root {
   display:inline-block; padding:16px 34px; border-radius:999px;
-  background:linear-gradient(135deg, var(--primary), var(--accent));
+  background:linear-gradient(135deg, var(--primary), var(--teal));
   color:#fff; font-size:1.15rem; font-weight:700; letter-spacing:1px; box-shadow:var(--shadow);
 }
 /* 年级节点(点击可展开/收起该年级分支) */
@@ -80,37 +80,37 @@
 .g3 .node-grade { background:#7d5bd6; }
 
 /* 年级分支(竖向脊柱,自年级节点经肘部折线引出) */
-.grade-body { position:relative; margin-top:12px; padding-left:22px; border-left:2px solid #c9cfdd; display:flex; flex-direction:column; gap:18px; }
+.grade-body { position:relative; margin-top:12px; padding-left:22px; border-left:2px solid var(--tree-line); display:flex; flex-direction:column; gap:18px; }
 .g1 .grade-body { border-left-color:rgba(46,158,107,.45); }
-.g2 .grade-body { border-left-color:rgba(43,92,230,.45); }
+.g2 .grade-body { border-left-color:rgba(30,77,183,.45); }
 .g3 .grade-body { border-left-color:rgba(125,91,214,.45); }
 /* 肘部:自年级节点底部中心垂下,横连至脊柱 */
-.grade-body::before { content:""; position:absolute; top:-12px; left:0; right:0; height:12px; border-bottom:2px solid #c9cfdd; }
-.grade-body::after { content:""; position:absolute; top:-12px; left:50%; width:0; height:12px; border-left:2px solid #c9cfdd; }
+.grade-body::before { content:""; position:absolute; top:-12px; left:0; right:0; height:12px; border-bottom:2px solid var(--tree-line); }
+.grade-body::after { content:""; position:absolute; top:-12px; left:50%; width:0; height:12px; border-left:2px solid var(--tree-line); }
 .g1 .grade-body::before { border-bottom-color:rgba(46,158,107,.45); }
 .g1 .grade-body::after { border-left-color:rgba(46,158,107,.45); }
-.g2 .grade-body::before { border-bottom-color:rgba(43,92,230,.45); }
-.g2 .grade-body::after { border-left-color:rgba(43,92,230,.45); }
+.g2 .grade-body::before { border-bottom-color:rgba(30,77,183,.45); }
+.g2 .grade-body::after { border-left-color:rgba(30,77,183,.45); }
 .g3 .grade-body::before { border-bottom-color:rgba(125,91,214,.45); }
 .g3 .grade-body::after { border-left-color:rgba(125,91,214,.45); }
 
 /* 学期分支:学期节点 → 短竖线 → 知识点卡片行 */
 .branch { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; }
-.branch::before { content:""; position:absolute; left:-22px; top:28px; width:22px; border-top:2px solid #c9cfdd; }
+.branch::before { content:""; position:absolute; left:-22px; top:28px; width:22px; border-top:2px solid var(--tree-line); }
 .b-adv::before { top:48px; }
 .g1 .branch::before { border-top-color:rgba(46,158,107,.45); }
-.g2 .branch::before { border-top-color:rgba(43,92,230,.45); }
+.g2 .branch::before { border-top-color:rgba(30,77,183,.45); }
 .g3 .branch::before { border-top-color:rgba(125,91,214,.45); }
-.b-drop { width:2px; height:12px; border-radius:1px; background:#c9cfdd; }
+.b-drop { width:2px; height:12px; border-radius:1px; background:var(--tree-line); }
 .g1 .b-drop { background:rgba(46,158,107,.45); }
-.g2 .b-drop { background:rgba(43,92,230,.45); }
+.g2 .b-drop { background:rgba(30,77,183,.45); }
 .g3 .b-drop { background:rgba(125,91,214,.45); }
 .b-kids { display:flex; gap:12px; }
 
 /* 学期节点 */
 .node-sem {
   min-width:112px; padding:9px 14px; text-align:center;
-  background:var(--surface); border:1px solid var(--border); border-top:4px solid #c9cfdd;
+  background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--tree-line);
   border-radius:12px; box-shadow:var(--shadow);
 }
 .g1 .node-sem { border-top-color:#2e9e6b; }
@@ -142,10 +142,10 @@
 /* 学长建议 */
 .node-advice {
   width:252px; padding:12px 14px; text-align:left;
-  background:#fffaf0; border:1px dashed #e2c98e; border-radius:12px; box-shadow:var(--shadow);
+  background:var(--advice-bg); border:1px dashed var(--advice-border); border-radius:12px; box-shadow:var(--shadow);
 }
-.node-advice .t { font-size:.85rem; font-weight:700; color:#a9761f; margin-bottom:6px; }
-.node-advice .a { font-size:.75rem; line-height:1.7; color:#8a6a33; }
+.node-advice .t { font-size:.85rem; font-weight:700; color:var(--advice-title); margin-bottom:6px; }
+.node-advice .a { font-size:.75rem; line-height:1.7; color:var(--advice-text); }
 
 @media (max-width: 768px) {
   .map-tools { flex-wrap:wrap; }
@@ -268,6 +268,7 @@
       </li>
     </ul>
     <div class="nav-foot">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切换深浅色模式">☾ 深色模式</button>
       <button class="sidebar-collapse" onclick="toggleSidebar()" aria-label="收起侧边栏">« 收起侧边栏</button>
     </div>
   </div>

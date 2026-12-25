@@ -5,15 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - DYYZDocs</title>
 <style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1c2434;
+    --text-muted: #5a657a;
+    --primary: #1e4db7;
+    --primary-dark: #163b8f;
+    --teal: #0f8b8d;
+    --border: #e3e7f0;
+    --btn-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0f141e;
+      --surface: #161d2b;
+      --text: #e6ecf5;
+      --text-muted: #98a6bc;
+      --primary: #6b9cff;
+      --primary-dark: #8ab2ff;
+      --teal: #2dc4be;
+      --border: #263146;
+      --btn-fg: #0b111c;
+    }
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f141e;
+    --surface: #161d2b;
+    --text: #e6ecf5;
+    --text-muted: #98a6bc;
+    --primary: #6b9cff;
+    --primary-dark: #8ab2ff;
+    --teal: #2dc4be;
+    --border: #263146;
+    --btn-fg: #0b111c;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body.page-404 {
     margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    background: #f7f8fa;
-    color: #1f2430;
+    font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.7;
   }
   main {
@@ -29,15 +67,15 @@
     height: 96px;
     margin: 0 auto 22px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #2b5ce6, #0f9d8f);
+    background: linear-gradient(135deg, var(--primary), var(--teal));
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2.3rem;
-    box-shadow: 0 6px 24px rgba(31, 36, 48, .12);
+    box-shadow: 0 6px 24px rgba(22, 36, 71, .16);
   }
   h1 { font-size: 2.4rem; margin-bottom: 10px; }
-  p { color: #5b6472; margin-bottom: 28px; }
+  p { color: var(--text-muted); margin-bottom: 28px; }
   .nf-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .btn {
     display: inline-block;
@@ -49,21 +87,27 @@
     border: 1px solid transparent;
     transition: all .2s;
   }
-  .btn-primary { background: #2b5ce6; color: #fff; }
-  .btn-primary:hover { background: #1f4ac7; }
-  .btn-ghost { background: #fff; color: #1f2430; border-color: #e6e8ee; }
-  .btn-ghost:hover { border-color: #2b5ce6; color: #2b5ce6; }
+  .btn-primary { background: var(--primary); color: var(--btn-fg); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
   footer {
     padding: 24px 0;
     text-align: center;
-    color: #5b6472;
+    color: var(--text-muted);
     font-size: .88rem;
-    border-top: 1px solid #e6e8ee;
-    background: #fff;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
   }
 </style>
 <script>
   (function () {
+    try {
+      var saved = localStorage.getItem('dyyzdocs-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
     // 兼容 GitHub Pages 项目子路径 (/DYYZDocs/) 与根路径 (/)，确保深层 404 链接也能正确跳回首页
     var p = location.pathname;
     var base = /^\/DYYZDocs(\/|$)/i.test(p) ? '/DYYZDocs/' : '/';

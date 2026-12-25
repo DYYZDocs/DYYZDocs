@@ -2,6 +2,67 @@
 
 const NAV_KEY = 'dyyzdocs-nav-groups';
 const SIDEBAR_KEY = 'dyyzdocs-sidebar-collapsed';
+const THEME_KEY = 'dyyzdocs-theme';
+
+// ---------- 深浅色模式（默认跟随系统，支持手动切换并持久化） ----------
+function getSystemTheme() {
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getEffectiveTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch (e) { /* 忽略 */ }
+  return getSystemTheme();
+}
+
+function updateThemeButton(theme) {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  if (theme === 'dark') {
+    btn.textContent = '☀ 浅色模式';
+    btn.setAttribute('aria-label', '切换到浅色模式');
+  } else {
+    btn.textContent = '☾ 深色模式';
+    btn.setAttribute('aria-label', '切换到深色模式');
+  }
+}
+
+function applyTheme(theme, persist) {
+  document.documentElement.setAttribute('data-theme', theme);
+  updateThemeButton(theme);
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* 忽略 */ }
+  }
+}
+
+function toggleTheme() {
+  const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+  applyTheme(next, true);
+}
+
+function initTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      applyTheme(saved, false);
+    } else {
+      updateThemeButton(getSystemTheme());
+    }
+  } catch (e) {
+    updateThemeButton(getSystemTheme());
+  }
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      try {
+        if (!localStorage.getItem(THEME_KEY)) updateThemeButton(getSystemTheme());
+      } catch (e) { /* 忽略 */ }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+  }
+}
 
 // 当前页面文件名（空路径视为 index.html）
 function getCurrentPage() {
@@ -385,6 +446,7 @@ function setupBackToTop() {
 }
 
 // 初始化
+initTheme();
 restoreSidebarState();
 restoreNavState();
 highlightActiveNav();
