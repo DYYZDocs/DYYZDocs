@@ -40,12 +40,13 @@
 .map-wrap {
   overflow:auto; border:1px solid var(--border); border-radius:16px;
   background:radial-gradient(circle, #e2e6f0 1px, transparent 1px) 0 0 / 26px 26px, #fbfcfe;
-  box-shadow:var(--shadow); padding:28px 6px 6px;
+  box-shadow:var(--shadow); padding:28px 16px 16px;
 }
+.map-stage { position:relative; margin:0 auto; overflow:hidden; }
 .map-hint { text-align:center; font-size:.82rem; color:var(--text-muted); margin-top:12px; }
 
 /* ---- 思维导图主干 ---- */
-.tree { display:flex; justify-content:center; min-width:2620px; padding:0 10px 30px; list-style:none; }
+.tree { display:inline-flex; justify-content:center; width:max-content; padding:0 16px 24px; list-style:none; transform-origin:top left; }
 .tree ul { display:flex; justify-content:center; position:relative; padding-top:26px; list-style:none; }
 .tree li { display:flex; flex-direction:column; align-items:center; position:relative; padding:26px 5px 0; }
 /* 主干连接线(经典树形) */
@@ -181,7 +182,7 @@
           <li><a href="essentials.html#es-military">军训</a></li>
           <li><a href="essentials.html#es-uniform">三色衣</a></li>
           <li><a href="essentials.html#es-course">课程</a></li>
-          <li><a href="essentials.html#es-subject">选科</a></li>
+          <li><a href="courses.html#course-select">选科</a></li>
           <li><a href="essentials.html#es-class">分班</a></li>
           <li><a href="essentials.html#es-exam">考试</a></li>
         </ul>
@@ -222,7 +223,7 @@
           <li><a href="life.html#life-canteen">食堂与餐饮</a></li>
           <li><a href="life.html#life-dorm">宿舍生活</a></li>
           <li><a href="life.html#life-forbidden">违禁品</a></li>
-          <li><a href="day.html">走读</a></li>
+          <li><a href="life.html#life-day">走读</a></li>
           <li><a href="life.html#life-schedule">作息时间</a></li>
           <li><a href="life.html#life-sports">运动场地</a></li>
           <li><a href="life.html#life-club">社团与活动</a></li>
@@ -248,9 +249,10 @@
           <button class="nav-group-toggle" onclick="toggleGroup(this)" aria-label="折叠">▸</button>
         </div>
         <ul class="nav-sublinks">
-          <li><a href="faq.html#faq-dorm">住宿如何分配?</a></li>
-          <li><a href="faq.html#faq-canteen">食堂如何收费?</a></li>
-          <li><a href="faq.html#faq-help">遇到问题找谁?</a></li>
+          <li><a href="faq.html#faq-dorm">住宿如何分配？</a></li>
+          <li><a href="faq.html#faq-canteen">食堂如何收费？</a></li>
+          <li><a href="faq.html#faq-card">一卡通/洗衣卡挂失补办</a></li>
+          <li><a href="faq.html#faq-help">遇到问题找谁？</a></li>
         </ul>
       </li>
       <li class="nav-group open">
@@ -307,6 +309,7 @@
 
     <!-- 思维导图 -->
     <div class="map-wrap" id="mmWrap">
+      <div class="map-stage" id="mmStage">
       <ul class="tree" id="mmTree">
         <li>
           <div class="node-root">📐 高中数学学习</div>
@@ -369,7 +372,7 @@
                 </div>
                 <div class="branch b-adv">
                   <div class="node-advice">
-                    <div class="t"> 学长建议</div>
+                    <div class="t">学长建议</div>
                     <div class="a">· 夯实基础</div>
                     <div class="a">· 预习后期知识</div>
                     <div class="a">· 适应高中数学难度</div>
@@ -435,7 +438,7 @@
                 </div>
                 <div class="branch b-adv">
                   <div class="node-advice">
-                    <div class="t"> 学长建议</div>
+                    <div class="t">学长建议</div>
                     <div class="a">· 适当拔高</div>
                     <div class="a">· 熟练各种题型</div>
                     <div class="a">· 吃透教材</div>
@@ -516,7 +519,7 @@
                 </div>
                 <div class="branch b-adv">
                   <div class="node-advice">
-                    <div class="t"> 学长建议</div>
+                    <div class="t">学长建议</div>
                     <div class="a">· 适当学习拓展知识</div>
                     <div class="a">· 提高刷题速度与熟练度，增大练习量</div>
                     <div class="a">· 可依据自身能力决定是否接触一卷地区试题套路</div>
@@ -527,8 +530,9 @@
           </ul>
         </li>
       </ul>
+      </div>
     </div>
-    <p class="map-hint">提示：左右拖动上方区域查看完整导图，可用缩放按钮查看全貌或细节，点击"高一 / 高二 / 高三"节点可展开收起对应年级。</p>
+    <p class="map-hint">提示：左右拖动上方区域查看完整导图，可用缩放按钮查看全貌或细节，点击“高一 / 高二 / 高三”节点可展开收起对应年级。</p>
 
   </div>
 </section>
@@ -538,12 +542,12 @@
 
     <!-- 2. 学习方法 -->
     <h3 class="sub-title"><span class="num">02</span>学习方法</h3>
-    <p class="sub-sub">方法与题海缺一不可</p>
+    <p class="sub-sub">方法与题海缺一不可。</p>
     <div class="plain-text">
       <h4>回归教材，吃透概念</h4>
       <p>高考题源于教材又高于教材。先把定义、定理、公式的来龙去脉弄明白，再谈刷题。</p>
-      <h4> 重视错题，复盘归因</h4>
-      <p>不要将错题本做的满满当当来忽悠自己，重视错题，意味着搞懂出错的原因，题型背后的套路，若遇上新题型，也值得记录下思路与技巧</p>
+      <h4>重视错题，复盘归因</h4>
+      <p>不要将错题本做得满满当当来忽悠自己。重视错题，意味着搞懂出错的原因、题型背后的套路；若遇上新题型，也值得记录下思路与技巧。</p>
       <h4>限时训练，模拟考场</h4>
       <p>小题练速度、大题练节奏，平时如高考，高考如平时。</p>
       <h4>专题突破 + 套卷结合</h4>
@@ -561,15 +565,15 @@
     <p class="sub-sub">按用途分组推荐，请结合自身学情与所在考区选择版本，宁精勿滥。</p>
     <div class="plain-text">
       <h4>套题模拟 · 熟悉考试</h4>
-      <p><strong>《数学真题全刷》</strong>(朱昊鲲)真题分类训练，含基础 2000 与决胜 800 两档。<br><strong>《金考卷》《天利38套》《一数核心卷》</strong>全真套卷，适合限时自测。</p>
+      <p><strong>《数学真题全刷》</strong>（朱昊鲲）：真题分类训练，含基础 2000 与决胜 800 两档。<br><strong>《金考卷》《天利38套》《一数核心卷》</strong>：全真套卷，适合限时自测。</p>
       <h4>专题拔高 · 板块深挖</h4>
-      <p><strong>《新高考数学你真的掌握了吗》（第二版）（推荐概率与立体几何，圆锥曲线）</strong>按板块深挖题型与方法，适合专题攻坚。<strong>浙大出版的《XX的秘密》（推荐圆锥曲线进阶版）</strong>也适合深入各个板块学习</p>
+      <p><strong>《新高考数学你真的掌握了吗》（第二版，推荐概率与立体几何、圆锥曲线）</strong>：按板块深挖题型与方法，适合专题攻坚。<strong>浙大出版的《XX的秘密》（推荐圆锥曲线进阶版）</strong>也适合深入各个板块学习。</p>
       <h4>压轴拓展 · 学有余力</h4>
-      <p><strong>《更高更妙的高中数学思想与方法》</strong>(蔡小雄)压轴题与思想方法。<br><strong>《奥数教程》</strong>(单墫、熊斌)拓展数学视野，适合兴趣浓厚者。<strong>《高中数学竞赛培优教程 一试》</strong>通过对数学竞赛一试的学习，有助于解决压轴题，拓展数学思维</p>
+      <p><strong>《更高更妙的高中数学思想与方法》</strong>（蔡小雄）：压轴题与思想方法。<br><strong>《奥数教程》</strong>（单墫、熊斌）：拓展数学视野，适合兴趣浓厚者。<br><strong>《高中数学竞赛培优教程 一试》</strong>：通过对数学竞赛一试的学习，有助于解决压轴题，拓展数学思维。</p>
       <h4>小题速练 · 选填提速</h4>
-      <p><strong>《小题狂做》</strong>选填限时训练，练速度与准确率。</p>
+      <p><strong>《小题狂做》</strong>：选填限时训练，练速度与准确率。</p>
     </div>
-    <p class="plain-text" style="text-align:center; max-width:720px; margin-top:26px; font-size:.88rem; color:var(--text-muted);">以上推荐基于学生群体口碑，请结合自身学情与考区(新高考卷/老高考卷)选择；教辅宁精勿滥，吃透一本胜过囤十本。</p>
+    <p class="plain-text" style="text-align:center; max-width:720px; margin-top:26px; font-size:.88rem; color:var(--text-muted);">以上推荐基于学生群体口碑，请结合自身学情与考区（新高考卷/老高考卷）选择；教辅宁精勿滥，吃透一本胜过囤十本。</p>
 
   </div>
 </section></main><footer>
@@ -578,28 +582,40 @@
 
 <script src="script.js"></script>
 <script>
+var mmZ = 1;
+var mmTree = document.getElementById('mmTree');
+var mmStage = document.getElementById('mmStage');
+var mmWrap = document.getElementById('mmWrap');
+
+/* 使用 transform: scale 并同步更新容器尺寸，避免 CSS zoom 的布局计算缺陷 */
+function mmApply() {
+  var natW = mmTree.scrollWidth;
+  var natH = mmTree.scrollHeight;
+  mmTree.style.transform = 'scale(' + mmZ + ')';
+  mmStage.style.width = Math.ceil(natW * mmZ) + 'px';
+  mmStage.style.height = Math.ceil(natH * mmZ) + 'px';
+  document.getElementById('mmZoomVal').textContent = Math.round(mmZ * 100) + '%';
+}
 /* 年级分支展开/收起 */
 function mmToggleGrade(btn) {
   var li = btn.parentElement;
   var collapsed = li.classList.toggle('collapsed');
   btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  mmApply();
 }
 /* 思维导图缩放 */
-var mmZ = 1;
-function mmApply() {
-  document.getElementById('mmTree').style.zoom = mmZ;
-  document.getElementById('mmZoomVal').textContent = Math.round(mmZ * 100) + '%';
-}
 function mmZoomIn() { mmZ = Math.min(1.5, Math.round((mmZ + 0.1) * 10) / 10); mmApply(); }
-function mmZoomOut() { mmZ = Math.max(0.3, Math.round((mmZ - 0.1) * 10) / 10); mmApply(); }
+function mmZoomOut() { mmZ = Math.max(0.25, Math.round((mmZ - 0.1) * 10) / 10); mmApply(); }
 function mmZoomFit() {
-  var wrap = document.getElementById('mmWrap');
-  var tree = document.getElementById('mmTree');
-  var base = tree.offsetWidth / mmZ; /* 还原缩放前的自然宽度 */
-  mmZ = Math.max(0.3, Math.min(1, (wrap.clientWidth - 24) / base));
+  var natW = mmTree.scrollWidth;
+  if (!natW) return;
+  mmZ = Math.max(0.25, Math.min(1, (mmWrap.clientWidth - 36) / natW));
   mmZ = Math.round(mmZ * 100) / 100;
   mmApply();
 }
+
+window.addEventListener('load', mmZoomFit);
+mmZoomFit();
 </script>
 </body>
 </html>

@@ -4,25 +4,96 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - DYYZDocs</title>
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="stylesheet" href="style.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body.page-404 {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #f7f8fa;
+    color: #1f2430;
+    line-height: 1.7;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .nf-icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2b5ce6, #0f9d8f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    box-shadow: 0 6px 24px rgba(31, 36, 48, .12);
+  }
+  h1 { font-size: 2.4rem; margin-bottom: 10px; }
+  p { color: #5b6472; margin-bottom: 28px; }
+  .nf-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-size: .96rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all .2s;
+  }
+  .btn-primary { background: #2b5ce6; color: #fff; }
+  .btn-primary:hover { background: #1f4ac7; }
+  .btn-ghost { background: #fff; color: #1f2430; border-color: #e6e8ee; }
+  .btn-ghost:hover { border-color: #2b5ce6; color: #2b5ce6; }
+  footer {
+    padding: 24px 0;
+    text-align: center;
+    color: #5b6472;
+    font-size: .88rem;
+    border-top: 1px solid #e6e8ee;
+    background: #fff;
+  }
+</style>
+<script>
+  (function () {
+    // 兼容 GitHub Pages 项目子路径 (/DYYZDocs/) 与根路径 (/)，确保深层 404 链接也能正确跳回首页
+    var p = location.pathname;
+    var base = /^\/DYYZDocs(\/|$)/i.test(p) ? '/DYYZDocs/' : '/';
+    window.__DYYZ_BASE__ = base;
+    var link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/x-icon';
+    link.href = base + 'favicon.ico';
+    document.head.appendChild(link);
+  })();
+</script>
 </head>
-<body>
+<body class="page-404">
 <main>
-  <section id="not-found" style="text-align:center; padding:120px 0;">
-    <div class="container">
-      <div class="avatar" style="margin-bottom:20px;">🔍</div>
-      <h2 class="section-title">404</h2>
-      <p class="section-sub">你访问的页面不存在或已被移动。</p>
-      <div class="hero-actions" style="justify-content:center;">
-        <a href="index.html" class="btn btn-primary">返回首页</a>
-        <a href="courses.html" class="btn btn-ghost">课程建议</a>
-      </div>
+  <div>
+    <div class="nf-icon" aria-hidden="true">🔍</div>
+    <h1>404</h1>
+    <p>你访问的页面不存在或已被移动。</p>
+    <div class="nf-actions">
+      <a id="nfHome" href="index.html" class="btn btn-primary">返回首页</a>
+      <a id="nfCourses" href="courses.html" class="btn btn-ghost">课程建议</a>
     </div>
-  </section>
+  </div>
 </main>
-<footer>
-  © 2026 DYYZDocs
-</footer>
+<footer>© 2026 DYYZDocs</footer>
+<script>
+  if (window.__DYYZ_BASE__) {
+    document.getElementById('nfHome').href = window.__DYYZ_BASE__ + 'index.html';
+    document.getElementById('nfCourses').href = window.__DYYZ_BASE__ + 'courses.html';
+  }
+</script>
 </body>
 </html>
